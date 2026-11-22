@@ -40,6 +40,9 @@ window.CHARACTERS = {
   argentflow: { id: "argentflow", name: "Argent Flow", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_argentflow.png", isNpc: false },
   si: { id: "si", name: "Si", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_si.png", isNpc: false },
 
+  kay: { id: "kay", name: "Kay", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_kay.png", isNpc: false },
+  mimino: { id: "mimino", name: "Mimino", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_mimino.png", isNpc: false },
+
   // NPCs
   npc_ailaizha: { id: "npc_ailaizha", name: "Eliza", avatar: "rwxbaker-assets/avatars/npc/icon_npc_ailaizha_01.png", isNpc: true },
   npc_aliya: { id: "npc_aliya", name: "Aliya", avatar: "rwxbaker-assets/avatars/npc/icon_npc_aliya_01.png", isNpc: true },
