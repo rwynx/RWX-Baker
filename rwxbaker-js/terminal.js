@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let modalFilter = "all";
 
   // storage & persistence
-  const CURRENT_TERMINAL_TEMPLATE_VERSION = "20261031_v8";
+  const CURRENT_TERMINAL_TEMPLATE_VERSION = "20261122_v1";
 
   function loadPersistentState() {
     const installedVersion = localStorage.getItem("rwx_terminal_template_version");

@@ -3,7 +3,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   const tutorial = window.RWX_TUTORIAL_TEMPLATE || null;
-  const CURRENT_TUTORIAL_VERSION = "20261018_v2";
+  const CURRENT_TUTORIAL_VERSION = "20261122_v1";
 
   const state = {
     activeUser: "endminf",
