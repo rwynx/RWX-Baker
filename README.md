@@ -35,7 +35,7 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
 
 - **Faithful Design:** *Meticulously* replicated UI styling, speech bubbles (9-slice scalable), custom fonts (*HarmonyOS Sans* & *Bender*), and very similar visual accents.<br>*I'm not touching CSS for a long time. I'm losing my mind...*
 - **Complete Character List:**
-  - 33 Playable Operators (Perlica, Chen Qianyu, Wulfgard, Ember, Yvonne, etc.)<br>
+  - 35 Playable Operators (Perlica, Chen Qianyu, Wulfgard, Ember, Laevatain, Yvonne, Kay, Mimino, etc. — kept up-to-date as new characters drop)<br>
   - 30 Game NPCs (Eliza, Dannier, Alexander, Fiona, etc.)<br><br>
   <img src="showcase/character-list.gif" width="40%" alt="character-list"><br>
   - Endmin (Female & Male) identity toggles.<br><br>
@@ -80,6 +80,11 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
     - **Channels Sidebar (460px):** Multi-channel session list supporting both direct 1-on-1 links and multi-operator group chats.
     - **Independent Save / Load JSON Backups:** Export and import multi-channel terminal setups with drag-and-drop JSON file support, complete with cross-mode safeguards (prevents accidental imports between Tablet and Terminal JSON formats).
     - **Full Terminal PNG Export:** Dedicated **Screen** and **Full Terminal** capture options rendering the complete Channels list and active dialogue window at crisp 2x resolution with zero capture darkening.<br>
+    - **Import From Game (350+ Real In-Game Dialogues):** Don't feel like typing out a whole real Baker chat from scratch just to remix a meme? Click **`IMPORT FROM GAME`** to browse **356 real in-game operator, group, and NPC dialogues**:
+      - **Search & Filter:** Filter by Operators, Groups, or NPCs and search by character, quote, or topic.
+      - **Live Branch Switcher:** Preview the full conversation and switch between branching dialogue choices right inside the modal before importing.
+      - **1-Click Editable Import:** Load any dialogue as a brand-new channel (`ADD AS NEW CHANNEL`) or swap it into your active channel (`REPLACE CURRENT`) — emojis, reactions, status banners, and mission cards come along automatically, ready to edit or export as 2x PNG.
+      - **Zero Load Penalty:** Minified archive (~0.96 MB) is lazy-loaded only when you open the modal.<br>
     - **Mobile Terminal UI Rework:** FINALLY! Full mobile overhaul for screens &le; 900px (iPhone, Android, and narrow foldables like Galaxy Z Fold). Turns out most traffic was on mobile *(I thought everyone was on PC, bruh)*:
       - **Tactical View Switcher:** Segmented navigation bar switching cleanly between **CHAT VIEW**, **TRANSMITTER** (composer), and **CHANNELS** instantly.
       - **Floating Quick Compose & View Chat:** Seamless 1-tap toggles between reading dialogue and drafting responses on small viewports.
@@ -151,10 +156,12 @@ RWX Baker has **zero build dependencies**, it runs directly out of the box using
 ├── rwxbaker-js/
 │   ├── app.js                           # app core logic & state
 │   ├── terminal.js                      # terminal mode logic
+│   ├── sns-archive.js                   # in-game Baker dialogue browser, branch switcher & importer
 │   ├── characters.js                    # shared operator & NPC database
 │   └── dom-to-image-more.min.js         # client-side image rendering engine
-└── rwxbaker-assets/                     # only used bundle (~8.9 MB)
+└── rwxbaker-assets/                     # only used bundle
     ├── avatars/                         # operator & NPC portraits
+    ├── data/                            # minified in-game SNS dialogue archive (lazy-loaded)
     ├── deco/                            # chat bubble skins & frame graphics
     ├── emoji/                           # game emojis
     ├── fonts/                           # harmonyOS sans & bender web fonts
