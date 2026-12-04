@@ -78,6 +78,11 @@
   --watermark-max-width: 148px;               /* v4-minimal stamp max width (default: 148px) */
   --watermark-v1-max-width: 177px;            /* v1-telemetry stamp max width (default: 177px) */
   --watermark-v1-top: 65px;                   /* v1-telemetry vertical offset (default: 65px) */
+  --watermark-url-top: 63px;                  /* URL stamp vertical offset (default: 63px) */
+  --watermark-url-opacity: 0.62;              /* URL stamp opacity (0 to 1) */
+  --watermark-v10-max-width: 140px;           /* v10-url-tricolor max width (default: 140px) */
+  --watermark-v11-max-width: 156px;           /* v11-url-clean max width (default: 156px) */
+  --watermark-v12-max-width: 146px;           /* v12-url-rwxtag max width (default: 146px) */
   --watermark-opacity: 0.50;                  /* Stamp opacity (0 to 1) */
 
   /* ========================================================================
@@ -3767,6 +3772,25 @@ body.is-resizing-image {
   opacity: 0.62;
 }
 
+.terminal-main-pane .rwx-export-watermark[src*="-url-"] {
+  top: var(--watermark-url-top, 63px);
+  right: var(--watermark-position-right, 22px);
+  max-width: 152px;
+  opacity: var(--watermark-url-opacity, 0.62);
+}
+
+.terminal-main-pane .rwx-export-watermark[src*="v10-url-tricolor"] {
+  max-width: var(--watermark-v10-max-width, 140px);
+}
+
+.terminal-main-pane .rwx-export-watermark[src*="v11-url-clean"] {
+  max-width: var(--watermark-v11-max-width, 156px);
+}
+
+.terminal-main-pane .rwx-export-watermark[src*="v12-url-rwxtag"] {
+  max-width: var(--watermark-v12-max-width, 146px);
+}
+
 #terminal-main-pane.is-exporting {
   box-shadow: none !important;
   background: transparent !important;
@@ -4344,6 +4368,12 @@ body.is-resizing-image {
   .terminal-main-pane .rwx-export-watermark[src*="v1-telemetry"] {
     top: 52px !important;
     max-width: 142px !important;
+  }
+
+  .terminal-main-pane .rwx-export-watermark[src*="-url-"] {
+    top: 52px !important;
+    right: 16px !important;
+    max-width: 126px !important;
   }
 
   .terminal-standalone-page .avatar-container,

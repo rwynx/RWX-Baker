@@ -182,15 +182,18 @@ To distinguish generated dialogue from official game assets and prevent misleadi
 
 ### Design Variations
 
-Four authentic Endfield OS styled watermark stamps are bundled in `rwxbaker-assets/watermarks/`:
+Eight Endfield OS styled watermark stamps are bundled in `rwxbaker-assets/watermarks/` (including 3 high-DPI URL variants weighted at 75% combined probability alongside classic `v1`/`v4` at 25%):
 
 | Variation | Asset Filename | Label / Text | Dimensions | Default Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **V1: Telemetry Strip** | `watermark-v1-telemetry.png` | `// RWX.SYS-01 [TERMINAL]` | 220 × 36 px | Active (Randomized 50%) |
+| **V1: Telemetry Strip** | `watermark-v1-telemetry.png` | `// RWX.SYS-01 [TERMINAL]` | 177 × 36 px | Active (12.5% weighted) |
 | **V2: Corner HUD** | `watermark-v2-corner-hud.png` | `[RWX.OS // TELEMETRY]` | 240 × 48 px | Bundled in assets |
 | **V3: R Glass Badge** | `watermark-v3-badge.png` | `[R] RWX BAKER // GEN` | 260 × 36 px | Bundled in assets |
-| **V4: Minimal Stencil** | `watermark-v4-minimal.png` | `RWX // BKR ■ 01` | 180 × 30 px | Active (Randomized 50%) |
+| **V4: Minimal Stencil** | `watermark-v4-minimal.png` | `RWX // BKR ■ 01` | 180 × 30 px | Active (12.5% weighted) |
 | **V5: Live Comms GIF** | `freq-panel.gif` | `FREQ // 142.85 MHz [LIVE]` | 247 × 43 px | Animated GIF (Cycles telemetry every 3-4s) |
+| **V10: URL Tricolor** | `watermark-v10-url-tricolor.png` | `/// BAKER.RWYN.APP` + 3-color bar | 261 × 57 px (2x) | Active (25% weighted) |
+| **V11: URL Clean** | `watermark-v11-url-clean.png` | `■ baker.rwyn.app // RWX` | 289 × 60 px (2x) | Active (25% weighted) |
+| **V12: URL RWX Tag** | `watermark-v12-url-rwxtag.png` | `[RWX] baker.rwyn.app` | 261 × 60 px (2x) | Active (25% weighted) |
 
 > [!NOTE]
 > **Design V5 (Live Comms Telemetry):** Unlike the static watermark stamps, `freq-panel.gif` is an animated GIF that dynamically cycles radio transceiver frequencies (`142.85 MHz`, `218.40 MHz`, etc.), channels (`CH-01 // ALPHA`, `CH-04 // ENDMIN`, `OPERATOR`, `TALOS-RELAY`), and animated signal meter bars every 3-4 seconds. Ideal for animated previews or live screen mockups.
@@ -253,7 +256,7 @@ The position and transparency of the stamp are controlled by `.rwx-export-waterm
 
 TLDR: An interactive testing workbench and live code generator is included in the project root: **[`watermark-styles.html`](watermark-styles.html)**. Check the page  for LIVE preview, you can copy the live snippet on the left and use it directly.
 
-- **Real-Time Visual Sandbox:** Switch between all 4 designs, test 4 preset anchors (Header Right, Header Left, Viewport Top, Viewport Bottom), and tweak opacity/scale sliders against a realistic chat preview.
+- **Real-Time Visual Sandbox:** Switch between all bundled designs (classic telemetry + URL stamps), test 4 preset anchors (Header Right, Header Left, Viewport Top, Viewport Bottom), and tweak opacity/scale sliders against a realistic chat preview.
 - **Live Code Generator:** Selecting options automatically renders ready-to-copy CSS rules and JS injection snippets in the developer sidebar, making it trivial for local forks to customize or reposition their own stamps.
 
 ---
@@ -424,9 +427,17 @@ Terminal Mode layout, dimensions, offsets, and colors are defined at `:root` in 
 | :--- | :--- | :--- |
 | `--terminal-input-decor-opacity` | `0.72` | Top serrated corner accent graphic opacity. |
 | `--terminal-input-footer-bg-opacity` | `0.94` | Composer input bar background opacity. |
-| `--watermark-position-top` | `73px` | Watermark vertical position centered in the gap above message bubble. |
-| `--watermark-position-right` | `36px` | Watermark horizontal position aligned to the right. |
-| `--watermark-opacity` | `0.50` | Watermark stamp opacity (0 to 1). |
+| `--watermark-position-top` | `66px` | Watermark vertical position in the gap above the first message bubble. |
+| `--watermark-position-right` | `22px` | Watermark horizontal position aligned to the right. |
+| `--watermark-max-width` | `148px` | Display max width for `v4-minimal`. |
+| `--watermark-v1-max-width` | `177px` | Display max width for `v1-telemetry`. |
+| `--watermark-v1-top` | `65px` | Vertical offset for `v1-telemetry`. |
+| `--watermark-url-top` | `63px` | Vertical offset for 2x URL stamps (`v10`, `v11`, `v12`). |
+| `--watermark-url-opacity` | `0.62` | Opacity for URL stamps (`0` to `1`). |
+| `--watermark-v10-max-width` | `140px` | Display max width for `v10-url-tricolor`. |
+| `--watermark-v11-max-width` | `156px` | Display max width for `v11-url-clean`. |
+| `--watermark-v12-max-width` | `146px` | Display max width for `v12-url-rwxtag`. |
+| `--watermark-opacity` | `0.50` | Base watermark stamp opacity (`0` to `1`). |
 
 #### [RX 7] Message Bubbles, Typography & Vertical Padding Tuning
 

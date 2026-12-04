@@ -243,6 +243,13 @@
       transition: all 0.2s ease;
     }
 
+    .rwx-watermark-overlay[src*="v10-url-tricolor"],
+    .rwx-watermark-overlay[src*="v11-url-clean"],
+    .rwx-watermark-overlay[src*="v12-url-rwxtag"] {
+      max-width: 150px;
+      height: auto;
+    }
+
     .pos-header-right {
       top: 10px;
       right: 18px;
@@ -297,6 +304,9 @@
         <button class="test-btn" data-var="v3">3. R Glass Badge</button>
         <button class="test-btn" data-var="v4">4. Minimal Stencil</button>
         <button class="test-btn" data-var="v5">5. Live Comms GIF</button>
+        <button class="test-btn" data-var="v10">6. URL Tricolor</button>
+        <button class="test-btn" data-var="v11">7. URL Clean</button>
+        <button class="test-btn" data-var="v12">8. URL RWX Tag</button>
       </div>
     </div>
 
@@ -475,11 +485,14 @@
     let currentScale = 1.0;
 
     const variations = {
-      v1: 'rwxbaker-assets/watermarks/watermark-v1-telemetry.png',
+      v1: 'rwxbaker-assets/watermarks/watermark-v1-telemetry.png?v=2',
       v2: 'rwxbaker-assets/watermarks/watermark-v2-corner-hud.png',
       v3: 'rwxbaker-assets/watermarks/watermark-v3-badge.png',
       v4: 'rwxbaker-assets/watermarks/watermark-v4-minimal.png',
-      v5: 'rwxbaker-assets/watermarks/freq-panel.gif'
+      v5: 'rwxbaker-assets/watermarks/freq-panel.gif',
+      v10: 'rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4',
+      v11: 'rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2',
+      v12: 'rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2'
     };
 
     const positionCoords = {

@@ -2673,8 +2673,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return scrollPositions;
   }
 
-  // watermark telemetry
+  // watermark telemetry (weighted: 75% URL, 25% classic)
   const WATERMARK_ASSETS = [
+    "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
+    "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
+    "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
+    "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
+    "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
+    "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v1-telemetry.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v4-minimal.png"
   ];
