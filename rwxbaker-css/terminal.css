@@ -76,7 +76,7 @@
   --watermark-position-top: 66px;             /* Centered in the gap above message bubble (default: 66px) */
   --watermark-position-right: 22px;           /* Aligned to the right (default: 22px) */
   --watermark-max-width: 148px;               /* v4-minimal stamp max width (default: 148px) */
-  --watermark-v1-max-width: 205px;            /* v1-telemetry stamp max width (default: 205px) */
+  --watermark-v1-max-width: 177px;            /* v1-telemetry stamp max width (default: 177px) */
   --watermark-v1-top: 65px;                   /* v1-telemetry vertical offset (default: 65px) */
   --watermark-opacity: 0.50;                  /* Stamp opacity (0 to 1) */
 
@@ -3762,8 +3762,8 @@ body.is-resizing-image {
 }
 
 .terminal-main-pane .rwx-export-watermark[src*="v1-telemetry"] {
-  top: var(--watermark-v1-top, 63px);
-  max-width: var(--watermark-v1-max-width, 210px);
+  top: var(--watermark-v1-top, 65px);
+  max-width: var(--watermark-v1-max-width, 177px);
   opacity: 0.62;
 }
 
@@ -4343,7 +4343,7 @@ body.is-resizing-image {
 
   .terminal-main-pane .rwx-export-watermark[src*="v1-telemetry"] {
     top: 52px !important;
-    max-width: 158px !important;
+    max-width: 142px !important;
   }
 
   .terminal-standalone-page .avatar-container,
