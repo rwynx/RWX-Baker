@@ -294,7 +294,7 @@ body.terminal-standalone-page {
   justify-content: flex-start !important;
   width: 100% !important;
   max-width: 100% !important;
-  height: 100vh !important;
+  height: min(100vh, 1200px) !important;
   flex-shrink: 0 !important;
   padding: 12px 24px 34px 24px !important;
   gap: 12px !important;
@@ -3919,7 +3919,7 @@ body.is-resizing-image {
   #app-container.terminal-mode {
     width: 100vw !important;
     max-width: 100vw !important;
-    min-height: 100dvh !important;
+    min-height: min(100dvh, 940px) !important;
     height: auto !important;
     padding: 6px 8px 36px 8px !important;
     margin: 0 !important;
@@ -4269,7 +4269,7 @@ body.is-resizing-image {
     max-width: 100% !important;
     min-width: 0 !important;
     height: auto !important;
-    min-height: calc(100dvh - 190px) !important;
+    min-height: min(calc(100dvh - 190px), 740px) !important;
     flex-direction: column !important;
     gap: 0 !important;
     margin: 0 !important;
@@ -4288,7 +4288,7 @@ body.is-resizing-image {
   #phone-frame[data-mobile-tab="chat"] #terminal-main-pane {
     display: flex !important;
     width: 100% !important;
-    height: calc(100dvh - 190px) !important;
+    height: min(calc(100dvh - 190px), 740px) !important;
     min-height: 520px !important;
   }
 
@@ -4310,7 +4310,7 @@ body.is-resizing-image {
     width: 100% !important;
     height: auto !important;
     max-height: none !important;
-    min-height: calc(100dvh - 200px) !important;
+    min-height: min(calc(100dvh - 200px), 730px) !important;
   }
 
   #phone-frame[data-mobile-tab="channels"] #terminal-main-pane {
@@ -4328,7 +4328,7 @@ body.is-resizing-image {
     width: 100% !important;
     height: auto !important;
     max-height: none !important;
-    min-height: calc(100dvh - 200px) !important;
+    min-height: min(calc(100dvh - 200px), 730px) !important;
   }
   #phone-frame[data-mobile-tab="channels"] .terminal-control-panel {
     display: none !important;
