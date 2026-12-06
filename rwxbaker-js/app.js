@@ -1265,11 +1265,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
+    const terminalHomeUrl = window.location.protocol === "file:" ? "index.html" : "./";
+
     const btnLaunchTerminal = document.getElementById("btn-launch-terminal");
     if (btnLaunchTerminal) {
       btnLaunchTerminal.addEventListener("click", () => {
         savePersistentConversation();
-        window.location.href = "index.html";
+        window.location.href = terminalHomeUrl;
       });
     }
 
@@ -1292,7 +1294,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target.closest("#btn-dismiss-terminal-banner")) return;
         e.preventDefault();
         savePersistentConversation();
-        window.location.href = "terminal.html";
+        window.location.href = terminalHomeUrl;
       });
 
       if (btnDismissBanner) {

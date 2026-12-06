@@ -4798,8 +4798,43 @@ body.is-resizing-image {
   color: #e9ecf2;
 }
 
+.terminal-about-features-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.terminal-about-features-grid li {
+  position: relative;
+  padding: 10px 12px 10px 22px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: #c4c8d1;
+}
+
+.terminal-about-features-grid li::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 17px;
+  width: 5px;
+  height: 5px;
+  background: #d0ff00;
+}
+
+.terminal-about-features-grid li strong {
+  color: #f0f2f7;
+}
+
 .terminal-about-steps code,
-.terminal-about-faq code {
+.terminal-about-faq code,
+.terminal-about-features-grid code {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
@@ -4891,9 +4926,10 @@ body.is-resizing-image {
     font-size: 1.15rem;
   }
 
-  .terminal-about-grid {
+  .terminal-about-grid,
+  .terminal-about-features-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .terminal-about-card,

@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let modalFilter = "all";
 
   // storage & persistence
-  const CURRENT_TERMINAL_TEMPLATE_VERSION = "20261122_v1";
+  const CURRENT_TERMINAL_TEMPLATE_VERSION = "20261206_v1";
 
   function loadPersistentState() {
     const installedVersion = localStorage.getItem("rwx_terminal_template_version");
@@ -2017,15 +2017,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // HOW IT WORKS & FAQ Modal
-    const btnHowItWorks = document.getElementById("btn-how-it-works");
     const howItWorksModal = document.getElementById("how-it-works-modal");
+    const howItWorksBody = document.getElementById("how-it-works-modal-body");
     const btnCloseHowItWorks = document.getElementById("btn-close-how-it-works");
     const btnCloseHowItWorksBottom = document.getElementById("btn-close-how-it-works-bottom");
+
+    function hydrateHowItWorksModal() {
+      if (!howItWorksBody || howItWorksBody.childElementCount > 0) return;
+      const about = document.getElementById("about-rwx-baker");
+      if (!about) return;
+
+      const lead = about.querySelector(".terminal-about-lead");
+      const steps = Array.from(about.querySelectorAll(".terminal-about-steps li"));
+      const faqs = Array.from(about.querySelectorAll(".terminal-about-faq"));
+      const note = about.querySelector(".terminal-about-note");
+
+      const manualSec = document.createElement("section");
+      manualSec.className = "how-section";
+      manualSec.innerHTML = `<div class="how-section-badge">FIELD MANUAL</div><div class="how-heading">How to Create Custom Arknights: Endfield Baker Chats</div>`;
+      if (lead) {
+        const p = document.createElement("p");
+        p.className = "how-lead";
+        p.innerHTML = lead.innerHTML;
+        manualSec.appendChild(p);
+      }
+      if (steps.length) {
+        const ol = document.createElement("ol");
+        ol.className = "how-steps-list";
+        steps.forEach((li, idx) => {
+          const item = document.createElement("li");
+          item.className = "how-step-item";
+          const clone = li.cloneNode(true);
+          const strong = clone.querySelector("strong");
+          const titleHtml = strong ? strong.innerHTML : "";
+          if (strong) strong.remove();
+          const num = String(idx + 1).padStart(2, "0");
+          item.innerHTML = `<div class="how-step-header"><span class="how-step-num">${num}</span><strong>${titleHtml}</strong></div><p>${clone.innerHTML.trim()}</p>`;
+          ol.appendChild(item);
+        });
+        manualSec.appendChild(ol);
+      }
+      howItWorksBody.appendChild(manualSec);
+
+      if (faqs.length) {
+        const faqSec = document.createElement("section");
+        faqSec.className = "how-section faq-section";
+        faqSec.innerHTML = `<div class="how-section-badge">FAQ</div><div class="how-heading">Frequently Asked Questions</div>`;
+        faqs.forEach((det) => {
+          const sum = det.querySelector("summary");
+          const ans = det.querySelector("p");
+          if (!sum || !ans) return;
+          const row = document.createElement("div");
+          row.className = "faq-item";
+          row.innerHTML = `<div class="faq-q">${sum.innerHTML}</div><p class="faq-a">${ans.innerHTML}</p>`;
+          faqSec.appendChild(row);
+        });
+        howItWorksBody.appendChild(faqSec);
+      }
+
+      if (note) {
+        const noteSec = document.createElement("section");
+        noteSec.className = "how-section creator-note-section";
+        const box = document.createElement("div");
+        box.className = "how-creator-box";
+        box.innerHTML = note.innerHTML;
+        noteSec.appendChild(box);
+        howItWorksBody.appendChild(noteSec);
+      }
+    }
 
     const howItWorksTriggers = document.querySelectorAll(".btn-trigger-guide-modal, #btn-how-it-works, #btn-how-it-works-mobile");
     if (howItWorksTriggers.length && howItWorksModal) {
       howItWorksTriggers.forEach((btn) => {
         btn.addEventListener("click", () => {
+          hydrateHowItWorksModal();
           howItWorksModal.classList.remove("hidden");
           const content = howItWorksModal.querySelector(".how-it-works-content");
           if (content) content.scrollTop = 0;

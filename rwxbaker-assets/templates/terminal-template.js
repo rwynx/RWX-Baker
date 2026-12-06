@@ -2,7 +2,7 @@ window.RWX_TERMINAL_TEMPLATE = {
   "app": "RWX Baker",
   "mode": "terminal",
   "version": "1.2",
-  "savedAt": "2026-10-31T15:25:00.000Z",
+  "savedAt": "2026-12-06T16:00:00.000Z",
   "activeUser": "endminf",
   "activeTerminalChannelId": "channel_1791470713337",
   "terminalChannels": [
@@ -75,7 +75,7 @@ window.RWX_TERMINAL_TEMPLATE = {
       ],
       "choices": [
         "Hey there! This is a test/tutorial conversation.",
-        "Or select an option from here. CLEAR deletes this chat only! START CLEAN deletes all groups and chats."
+        "Select an option from here. CLEAR deletes this chat only! START CLEAN deletes all groups and chats."
       ]
     },
     {

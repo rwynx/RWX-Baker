@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RWX Baker • Classic Studio (Tablet &amp; Phone Layout)</title>
   <meta name="description" content="Classic Studio mode for RWX Baker: compact Tablet and Phone viewport editor for crafting Arknights: Endfield Baker chat mockups, stickers, dialogue choices, and PNG exports.">
-  <meta name="keywords" content="rwx baker classic, endfield baker studio, arknights endfield chat maker, tablet phone baker editor">
-  <meta name="author" content="RWyn">
+  <meta name="author" content="Rwyn">
   <meta name="theme-color" content="#121317">
   <link rel="canonical" href="https://baker.rwyn.app/classic.html">
 
@@ -36,6 +35,11 @@
     "url": "https://baker.rwyn.app/classic.html",
     "name": "RWX Baker • Classic Studio",
     "description": "Compact Tablet and Phone viewport studio mode for RWX Baker, the Arknights: Endfield Baker chat generator.",
+    "inLanguage": "en",
+    "about": {
+      "@type": "VideoGame",
+      "name": "Arknights: Endfield"
+    },
     "isPartOf": {
       "@id": "https://baker.rwyn.app/#website"
     }
@@ -44,13 +48,13 @@
 
   <link rel="stylesheet" href="rwxbaker-css/style.css?v=20261204_v22">
   <link rel="stylesheet" href="rwxbaker-css/mobile.css?v=20261204_v22">
-  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261204_v22">
+  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261206_v23">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c20ff310-8fca-4a27-af54-efa614b5eb21"></script>
 </head>
 <body>
-  <video class="bg-video" src="rwxbaker-assets/ui/backgrounds/rwyn_nebula.mp4" muted loop autoplay playsinline aria-hidden="true"></video>
+  <video class="bg-video" src="rwxbaker-assets/ui/backgrounds/rwyn_nebula-new.mp4" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>
   <div class="bg-tint" aria-hidden="true"></div>
   <canvas id="field" aria-hidden="true"></canvas>
 
@@ -69,7 +73,7 @@
             <img src="rwxbaker-assets/ui/rwx-logo.png" alt="RWX Logo" class="panel-brand-logo">
           </a>
           <div class="panel-header-titles">
-            <h1>RWX BAKER • Studio <span class="visually-hidden">— Arknights Endfield Custom Baker Maker &amp; Message Generator</span></h1>
+            <h1>RWX BAKER • Classic Studio</h1>
             <span class="panel-subtitle">Endfield Baker Generator &amp; Chat Maker</span>
           </div>
         </div>
@@ -540,103 +544,90 @@
       </div>
 
       <div class="help-modal-content how-it-works-content">
-        <!-- Section 1: How It Works -->
         <section class="how-section">
           <div class="how-section-badge">FIELD MANUAL</div>
-          <h2 class="how-heading">How to Create Custom Arknights: Endfield Baker Chats</h2>
-          <p class="how-lead"><strong>What is RWX Baker?</strong> RWX Baker is a free, authentic in-browser <strong>Arknights: Endfield Message Generator</strong> and <strong>Custom Baker Maker</strong>. It replicates the full in-game Baker interface, including multi-channel layout! Craft custom in-game conversations, squad stories, or memes in 5 simple steps:</p>
+          <div class="how-heading">How to Create Custom Endfield Baker Chats</div>
+          <p class="how-lead"><strong>RWX Baker</strong> is a free, fan-made in-browser recreation of Baker, the in-game messaging app from <em>Arknights: Endfield</em>. Craft custom dialogues, squad stories, or memes in 5 quick steps:</p>
           
           <ol class="how-steps-list">
             <li class="how-step-item">
               <div class="how-step-header">
                 <span class="how-step-num">01</span>
-                <strong>Choose Your Operators &amp; Squad:</strong>
+                <strong>Pick Operators, Squads — or Import From Game:</strong>
               </div>
-              <p>Select the Endministrator (Male or Female) or any of the 30+ available <em>Arknights: Endfield</em> operators (Perlica, Chen Qianyu, Wulfgard, Avywenna, Angelina, Xaihi, Yvonne, and more). Switch from Direct line to Squad Group Chat anytime to build multi-operator discussions.</p>
+              <p>Choose Endministrator (Female or Male), 35 playable operators, 30 NPCs, or upload custom avatars. Build Direct or Group chats—or click <code>IMPORT FROM GAME</code> to load 350+ real in-game Baker dialogues with a live branch switcher and remix them.</p>
             </li>
             <li class="how-step-item">
               <div class="how-step-header">
                 <span class="how-step-num">02</span>
-                <strong>Write Custom Dialogue &amp; Story Choices:</strong>
+                <strong>Compose Dialogue, Choices &amp; Reactions:</strong>
               </div>
-              <p>Type your messages in the compose bar, add interactive dialogue choice pills, and easily swap who is speaking with a single click on active transmitter chips.</p>
+              <p>Write messages with 1-click speaker switching, add interactive dialogue choice pills, drop in 168 game stickers and 38 Baker emojis, attach resizable image bubbles, and add emoji reactions to any message.</p>
             </li>
             <li class="how-step-item">
               <div class="how-step-header">
                 <span class="how-step-num">03</span>
-                <strong>Emojis, System Status &amp; Mission Directives:</strong>
+                <strong>Custom Quests &amp; System Status Events:</strong>
               </div>
-              <p>Express characters with authentic Baker emojis, stickers, and custom resizable images. Insert real-time <strong>System Status Events</strong> (like <em>went offline.</em> or <em>is now online.</em>) and authentic <strong>Mission Quest Directives</strong> with inverted-triangle telemetry badges, custom quest titles, and target locations (e.g. <em>Homecoming // North Wuling Exclusion Zone</em>).</p>
+              <p>Insert authentic <strong>Mission Quest cards</strong> with your own custom quest name and location, plus <strong>System Status banners</strong> (<code>is now online.</code>, <code>went offline.</code>, <code>joined the group.</code>, or any custom text).</p>
             </li>
             <li class="how-step-item">
               <div class="how-step-header">
                 <span class="how-step-num">04</span>
-                <strong>Click to Edit &amp; Drag-and-Drop Reorder:</strong>
+                <strong>Click to Edit &amp; Drag to Reorder:</strong>
               </div>
-              <p>Click any message bubble directly in the conversation preview to edit text, swap characters, or delete. Grab and drag bubbles across rows to reorder in real-time.</p>
+              <p>Click any bubble, status banner, or mission card in the preview (or Layers list) to edit, swap characters, or delete—or drag items across rows to reorder on the fly.</p>
             </li>
             <li class="how-step-item">
               <div class="how-step-header">
                 <span class="how-step-num">05</span>
-                <strong>Export High-Resolution 2x PNG Images:</strong>
+                <strong>Export 2x PNGs &amp; JSON Backups:</strong>
               </div>
-              <p>Select your export mode: <em>Screen</em> (visible viewport), <em>Full Terminal / Full Chat</em> (complete long transmission at crisp 2x resolution), or <em>Multi-Page</em> (sequential numbered slides with continuity overlap). Click Export to save your image instantly!</p>
+              <p>Export crisp 2x PNGs in <em>Screen</em>, <em>Full Chat</em>, or <em>Multi-Page</em> mode, and save or drag &amp; drop a <code>.json</code> backup onto the window anytime to restore.</p>
             </li>
           </ol>
         </section>
 
-        <!-- Section 2: Questions & FAQ -->
         <section class="how-section faq-section">
           <div class="how-section-badge">FAQ</div>
-          <h2 class="how-heading">Frequently Asked Questions</h2>
+          <div class="how-heading">Frequently Asked Questions</div>
           
-                    <div class="faq-item">
-            <h3 class="faq-q">What is RWX Baker (Arknights Endfield Message Generator &amp; Baker Maker)?</h3>
-            <p class="faq-a">RWX Baker is an authentic, free fan-made Arknights: Endfield message generator and dialogue maker designed after "Baker", the in-game messenger app in <em>Arknights: Endfield</em>. Unlike basic bubble chat tools, it faithfully replicates the full in-game Baker interface&mdash;including multi-channel directories, squad frequencies, active operator statuses, and tactile Endfield HUD elements. Originally introduced on Reddit (<a href="https://www.reddit.com/r/Endfield/s/AB5x3O7lzQ" target="_blank" rel="noopener noreferrer">r/Endfield</a>) where it garnered over 80,000+ views, and widely used across community Discord servers for storytelling and memes, RWX Baker lets players create high-fidelity dialogue mockups directly in their browser without any installation.</p>
+          <div class="faq-item">
+            <div class="faq-q">What is RWX Baker?</div>
+            <p class="faq-a">RWX Baker is a free fan-made Arknights: Endfield chat tool modeled after the in-game Baker messenger. First shared on <a href="https://www.reddit.com/r/Endfield/s/AB5x3O7lzQ" target="_blank" rel="noopener noreferrer">r/Endfield</a> (80,000+ views) and used across community Discord servers for memes and fan stories. Prefer the multi-channel desktop layout? Switch to <a href="./">Terminal Studio</a> anytime.</p>
           </div>
 
           <div class="faq-item">
-            <h3 class="faq-q">Which Arknights: Endfield operators can I use?</h3>
-            <p class="faq-a">All released characters are supported, including Endministrator (M &amp; F), all operators and even NPCs! You can also upload custom avatars and set custom names. All new operators and NPCs will be added as they are released!</p>
+            <div class="faq-q">Which operators and NPCs are included?</div>
+            <p class="faq-a">All 35 released playable operators and 30 game NPCs are included, plus Male and Female Endministrator toggles and custom avatar uploads.</p>
           </div>
 
           <div class="faq-item">
-            <h3 class="faq-q">Can I create group chats with multiple characters?</h3>
-            <p class="faq-a">Yes! You can toggle any channel to Group mode, assign squad units, set custom operation names, and switch active speakers seamlessly. You can send messages, images, stickers and add reaction emojis to messages too, just like the in-game Baker app!</p>
+            <div class="faq-q">Can I create group chats, status events, and mission cards?</div>
+            <p class="faq-a">Yes. Toggle any chat to Group mode, add squad members, insert System Status banners (<code>went offline.</code>, <code>is now online.</code>, <code>joined the group.</code>), and add Mission Quest directives with custom titles and locations.</p>
           </div>
 
           <div class="faq-item">
-            <h3 class="faq-q">Can I add in-game System Status Events and Mission Quest Cards?</h3>
-            <p class="faq-a">Yes! RWX Baker replicates Baker's in-game <strong>System Status Events</strong> (<code>went offline.</code>, <code>is now online.</code>, <code>joined the group.</code>, <code>left the group.</code>) and authentic <strong>Mission Quest Directives</strong> (featuring neon lime-accented cards, telemetry badges, custom mission objectives, and target locations). Both support drag-and-drop reordering, click-to-edit, and high-resolution export.</p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Is my chat saved and private?</h3>
-            <p class="faq-a">Yes. RWX Baker works 100% locally inside your browser. No messages, images, or chat logs are ever uploaded to a remote server. You can also click <code>SAVE</code> to download a complete JSON backup and restore it anytime by dragging and dropping the file onto the window.</p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-q">Is it completely free?</h3>
-            <p class="faq-a">Yes! RWX Baker is completely free, non-commercial, and open source with zero advertisements, zero paywalls, and zero tracking cookies. By fans, for fans!</p>
+            <div class="faq-q">Is it free and private?</div>
+            <p class="faq-a">100% free, open-source, no ads, no logins, and no tracking cookies. Everything runs locally in your browser—nothing you write or export is ever uploaded.</p>
           </div>
         </section>
 
-        <!-- Section 3: Creator's Note -->
         <section class="how-section creator-note-section">
           <div class="how-creator-box">
             <div class="how-creator-header">
               <span class="how-creator-badge">CREATOR'S NOTE</span>
-              <span class="how-creator-author">Crafted with endless love by <strong>Rwyn</strong></span>
+              <span class="how-creator-author">Made by <strong>Rwyn</strong></span>
             </div>
             <p class="how-creator-text">
-              "RWX Baker is a project born out of my eternal love for Arknights: Endfield. As a day 1 player, it’s fair to say that Endfield is my comfort game at this point. The Arknights universe had a big impact on me, just as it did on everyone else, but Endfield’s environment design, music, everything about it... brings me such peace that I constantly feel the urge to do something for the community, as if I should give something back for this game I received for free. It’s truly a unique kind of love... I did my best and created a Baker interface that’s an exact replica of the one in the game. I hope you’ll create your own dialogues and have fun with it. I’d like to extend my eternal gratitude to everyone who uses RWX Baker, speaks highly of it on platforms like Reddit and Discord, and shares their memes and mock-up conversations with the entire community... and of course, to HYPERGRYPH for creating this universe, that I hold so dear in my heart."
+          "RWX Baker is a project born out of my eternal love for Arknights: Endfield. As a day 1 player, it&rsquo;s fair to say that Endfield is my comfort game at this point. Initial version took around 2 months to build, but totally worth it! I did my best to create a Baker interface that&rsquo;s as close to the in-game one as possible. I hope you&rsquo;ll create your own dialogues and have fun with it&mdash;and as always, glory to HYPERGRYPH!"
             </p>
             <div class="how-creator-footer">
               <a href="https://github.com/rwynx/RWX-Baker" target="_blank" rel="noopener noreferrer" class="how-creator-link">
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
                 <span>GitHub Source</span>
               </a>
-              <span class="how-creator-dot">•</span>
+              <span class="how-creator-dot">&bull;</span>
               <a href="https://rwyn.app" target="_blank" rel="noopener noreferrer" class="how-creator-link">rwyn.app</a>
             </div>
           </div>
@@ -644,7 +635,7 @@
       </div>
 
       <div class="help-modal-footer how-it-works-footer">
-        <span class="how-footer-note">RWX BAKER • ARKNIGHTS: ENDFIELD CUSTOM BAKER MAKER / MESSAGE GENERATOR</span>
+        <span class="how-footer-note">RWX BAKER • CLASSIC STUDIO GUIDE</span>
         <button type="button" id="btn-close-how-it-works-bottom" class="help-nav-btn how-got-it-btn">GOT IT</button>
       </div>
     </div>
@@ -841,7 +832,7 @@
   <script src="rwxbaker-js/characters.js?v=20261122_v1"></script>
   <script src="rwxbaker-js/dom-to-image-more.min.js?v=20261019_v1"></script>
   <script src="rwxbaker-js/tutorial-template.js?v=20261122_v1"></script>
-  <script src="rwxbaker-js/app.js?v=20261204_v22"></script>
+  <script src="rwxbaker-js/app.js?v=20261206_v23"></script>
   <script src="rwxbaker-js/sns-archive.js?v=20261204_v19"></script>
 </body>
 </html>
