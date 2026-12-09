@@ -38,8 +38,12 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
   - 35 Playable Operators (Perlica, Chen Qianyu, Wulfgard, Ember, Laevatain, Yvonne, Kay, Mimino, etc. — kept up-to-date as new characters drop)<br>
   - 30 Game NPCs (Eliza, Dannier, Alexander, Fiona, etc.)<br><br>
   <img src="showcase/character-list.gif" width="40%" alt="character-list"><br>
-  - Endmin (Female & Male) identity toggles.<br><br>
+  - Endmin (Female & Male) identity toggles, plus a **Custom User** profile option.<br><br>
   <img src="showcase/user-identity.png" width="40%" alt="user-identity"><br><br>
+- **Custom Characters & Built-In Circular Avatar Cropper:**
+  - Create unlimited custom characters (OCs, crossovers, NPCs) right from **`+ NEW`** (Terminal Mode) or **`+ CUSTOM CHARACTER`** (Classic Studio), or customize the **User** side (`F | M | Custom`).
+  - Built-in client-side circular avatar cropper with drag-to-pan, mouse-wheel/slider zoom (`1.0x–3.5x`), drag & drop / clipboard paste (`Ctrl+V`), soft-edge framing, and live in-chat ring preview.
+  - Custom characters and custom user profiles are stored locally in your browser (`localStorage`) and automatically bundled inside exported `.json` scenario backups.
 - **Stickers & Emojis:**
   - Full collection of **168 game stickers** with searchable/grid picker (excluding skland stickers).
   - **38 game emojis** for in-text embedding and message reactions.<br><br>
@@ -79,7 +83,7 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
   - **Full Terminal Mode (Default Homepage):** Full-screen *re-imagination* of the in-game Baker screen/terminal interface:
     - **Channels Sidebar (460px):** Multi-channel session list supporting both direct 1-on-1 links and multi-operator group chats.
     - **Independent Save / Load JSON Backups:** Export and import multi-channel terminal setups with drag-and-drop JSON file support, complete with cross-mode safeguards (prevents accidental imports between Tablet and Terminal JSON formats).
-    - **Full Terminal PNG Export:** Dedicated **Screen** and **Full Terminal** capture options rendering the complete Channels list and active dialogue window at crisp 2x resolution with zero capture darkening.<br>
+    - **Full Terminal, One Page & Multi-Page PNG Export:** Dedicated **Full Terminal** (complete Channels list + active dialogue), **One Page** (current chat viewport only), and **Multi-Page** capture options at crisp 2x resolution with zero capture darkening.<br>
     - **Import From Game (350+ Real In-Game Dialogues):** Don't feel like typing out a whole real Baker chat from scratch just to remix a meme? Click **`IMPORT FROM GAME`** to browse **356 real in-game operator, group, and NPC dialogues**:
       - **Search & Filter:** Filter by Operators, Groups, or NPCs and search by character, quote, or topic.
       - **Live Branch Switcher:** Preview the full conversation and switch between branching dialogue choices right inside the modal before importing.
@@ -157,6 +161,7 @@ RWX Baker has **zero build dependencies**, it runs directly out of the box using
 │   ├── app.js                           # app core logic & state
 │   ├── terminal.js                      # terminal mode logic
 │   ├── sns-archive.js                   # in-game Baker dialogue browser, branch switcher & importer
+│   ├── custom-characters.js             # custom characters, custom user profile & circular avatar cropper
 │   ├── characters.js                    # shared operator & NPC database
 │   └── dom-to-image-more.min.js         # client-side image rendering engine
 └── rwxbaker-assets/                     # only used bundle

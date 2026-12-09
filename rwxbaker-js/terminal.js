@@ -79,6 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const ctrlEndminName = document.getElementById("terminal-ctrl-endmin-name");
   const userBtnEndminF = document.getElementById("terminal-user-endminf");
   const userBtnEndminM = document.getElementById("terminal-user-endminm");
+  const userBtnCustom = document.getElementById("terminal-user-custom");
+
+  function isValidUserId(id) {
+    return id === "endminf" || id === "endminm" || (id === "custom_user" && Boolean(USERS.custom_user));
+  }
   const btnOpenCharModal = document.getElementById("btn-terminal-open-char-modal");
   const ctrlCharAvatar = document.getElementById("terminal-ctrl-char-avatar");
   const ctrlCharName = document.getElementById("terminal-ctrl-char-name");
@@ -320,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadPersistentState() {
     const installedVersion = localStorage.getItem("rwx_terminal_template_version");
 
-    // Auto-migrate to new default template version when version is bumped
+    // auto-migrate to new default template version when version is bumped
     if (installedVersion !== CURRENT_TERMINAL_TEMPLATE_VERSION) {
       localStorage.setItem("rwx_terminal_template_version", CURRENT_TERMINAL_TEMPLATE_VERSION);
       try {
@@ -342,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (raw) {
         const data = JSON.parse(raw);
         if (data) {
-          state.activeUser = (data.activeUser === "endminf" || data.activeUser === "endminm") ? data.activeUser : "endminf";
+          state.activeUser = isValidUserId(data.activeUser) ? data.activeUser : "endminf";
           state.activeCharacterId = data.activeCharacterId || "pelica";
           state.conversationMode = data.conversationMode || "direct";
           state.groupParticipantIds = Array.isArray(data.groupParticipantIds) ? data.groupParticipantIds : [];
@@ -500,7 +505,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const isGroup = ch.mode === "group" || (Array.isArray(ch.groupParticipantIds) && ch.groupParticipantIds.length > 0);
         if (isGroup) {
-          let senderName = "Endmin";
+          const activeUserObj = USERS[state.activeUser] || USERS.endminf;
+          let senderName = activeUserObj ? activeUserObj.name : "Endmin";
           if (lastMsg.sender === "incoming") {
             const charObj = CHARACTERS[lastMsg.characterId];
             senderName = charObj ? charObj.name : "Operator";
@@ -1353,11 +1359,82 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateUserButtons() {
     if (userBtnEndminF) userBtnEndminF.classList.toggle("active", state.activeUser === "endminf");
     if (userBtnEndminM) userBtnEndminM.classList.toggle("active", state.activeUser === "endminm");
+    if (userBtnCustom) {
+      const hasCustom = Boolean(USERS.custom_user);
+      const isCustomActive = state.activeUser === "custom_user" && hasCustom;
+      userBtnCustom.classList.toggle("active", isCustomActive);
+      userBtnCustom.title = isCustomActive
+        ? "Click again to edit Custom User profile"
+        : (hasCustom ? `Switch to ${USERS.custom_user.name}` : "Create Custom User profile");
+    }
     const u = USERS[state.activeUser] || USERS.endminf;
     if (ctrlEndminAvatar && u) ctrlEndminAvatar.src = u.avatar;
     if (ctrlEndminName && u) ctrlEndminName.textContent = u.name;
     updateSenderIndicator();
     updateActiveSpeakerCards();
+  }
+
+  function syncCustomCharAcrossChannels(charObj) {
+    if (!charObj) return;
+    terminalChannels.forEach((ch) => {
+      if (ch.mode !== "group" && ch.characterId === charObj.id) {
+        ch.name = charObj.name;
+        ch.avatar = charObj.avatar;
+      }
+    });
+    renderTerminalChannels();
+    renderConversation();
+    updateHeader();
+    updateControlCharDisplay();
+    renderSquadRoster();
+    savePersistentState();
+  }
+
+  function handleCustomCharDeleted(deletedId) {
+    if (!deletedId) return;
+    if (state.activeCharacterId === deletedId) {
+      state.activeCharacterId = "pelica";
+    }
+    state.groupParticipantIds = state.groupParticipantIds.filter((id) => id !== deletedId);
+    modalGroupParticipants = modalGroupParticipants.filter((id) => id !== deletedId);
+    if (modalSelectedCharId === deletedId) {
+      modalSelectedCharId = "pelica";
+    }
+    terminalChannels.forEach((ch) => {
+      if (ch.mode === "group" && Array.isArray(ch.groupParticipantIds)) {
+        ch.groupParticipantIds = ch.groupParticipantIds.filter((id) => id !== deletedId);
+      }
+    });
+    renderTerminalChannels();
+    renderConversation();
+    updateHeader();
+    updateControlCharDisplay();
+    renderSquadRoster();
+    savePersistentState();
+  }
+
+  function createCustomAddCard(onOpen) {
+    const card = document.createElement("div");
+    card.className = "transmission-char-card transmission-char-card--custom-add";
+    card.title = "Create a custom character with your own name and cropped avatar";
+    card.innerHTML = `
+      <div class="transmission-char-card__avatar transmission-custom-add-circle">
+        <span class="transmission-custom-plus" aria-hidden="true">+</span>
+      </div>
+      <span class="transmission-char-card__name">CUSTOM</span>
+    `;
+    card.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onOpen();
+    });
+    return card;
+  }
+
+  function getSortedCharList() {
+    const all = Object.values(CHARACTERS);
+    const customs = all.filter((c) => c.isCustom);
+    const builtins = all.filter((c) => !c.isCustom);
+    return [...customs, ...builtins];
   }
 
   function updateControlCharDisplay() {
@@ -1483,11 +1560,42 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!charModalGrid) return;
     charModalGrid.innerHTML = "";
     const query = (charModalSearchInput ? charModalSearchInput.value.trim().toLowerCase() : "");
-    const charList = Object.values(CHARACTERS);
+    const charList = getSortedCharList();
+
+    if ((charModalFilter === "all" || charModalFilter === "custom") && !query && window.RWXCustomCharacters) {
+      charModalGrid.appendChild(createCustomAddCard(() => {
+        window.RWXCustomCharacters.openModal({
+          mode: "character",
+          onSave: (newChar) => {
+            if (!newChar) return;
+            state.activeCharacterId = newChar.id;
+            state.currentSender = "incoming";
+            const ch = terminalChannels.find((c) => c.id === activeTerminalChannelId);
+            if (ch && ch.mode !== "group") {
+              ch.characterId = newChar.id;
+              ch.name = newChar.name;
+              ch.avatar = newChar.avatar;
+              renderTerminalChannels();
+              updateHeader();
+            } else if (ch && ch.mode === "group") {
+              if (!state.groupParticipantIds.includes(newChar.id)) {
+                state.groupParticipantIds.push(newChar.id);
+                ch.groupParticipantIds = [...state.groupParticipantIds];
+              }
+              renderSquadRoster();
+            }
+            updateControlCharDisplay();
+            savePersistentState();
+            closeCharacterModal();
+          }
+        });
+      }));
+    }
 
     const filtered = charList.filter((c) => {
-      if (charModalFilter === "operators" && c.isNpc) return false;
+      if (charModalFilter === "operators" && (c.isNpc || c.isCustom)) return false;
       if (charModalFilter === "npcs" && !c.isNpc) return false;
+      if (charModalFilter === "custom" && !c.isCustom) return false;
       if (query && !c.name.toLowerCase().includes(query)) return false;
       return true;
     });
@@ -1495,20 +1603,43 @@ document.addEventListener("DOMContentLoaded", () => {
     filtered.forEach((char) => {
       const isSelected = state.activeCharacterId === char.id;
       const card = document.createElement("div");
-      card.className = `transmission-char-card ${isSelected ? "selected" : ""}`;
+      card.className = `transmission-char-card ${isSelected ? "selected" : ""} ${char.isCustom ? "is-custom-unit" : ""}`;
       card.dataset.id = char.id;
+      const editBtnHtml = char.isCustom
+        ? `<button type="button" class="transmission-char-edit-btn" title="Edit or delete ${escapeHtml(char.name)}" aria-label="Edit ${escapeHtml(char.name)}">&#9998;</button>`
+        : "";
       card.innerHTML = `
         <div class="transmission-char-card__avatar">
-          <img src="${char.avatar}" alt="${char.name}">
+          <img src="${char.avatar}" alt="${escapeHtml(char.name)}">
         </div>
-        <span class="transmission-char-card__name">${char.name}</span>
+        <span class="transmission-char-card__name">${escapeHtml(char.name)}</span>
+        ${editBtnHtml}
       `;
+
+      const editBtn = card.querySelector(".transmission-char-edit-btn");
+      if (editBtn && window.RWXCustomCharacters) {
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          window.RWXCustomCharacters.openModal({
+            mode: "character",
+            editId: char.id,
+            onSave: (updated) => {
+              syncCustomCharAcrossChannels(updated);
+              renderCharModalGrid();
+            },
+            onDelete: (delId) => {
+              handleCustomCharDeleted(delId);
+              renderCharModalGrid();
+            }
+          });
+        });
+      }
 
       card.addEventListener("click", () => {
         state.activeCharacterId = char.id;
         state.currentSender = "incoming";
 
-                const ch = terminalChannels.find((c) => c.id === activeTerminalChannelId);
+        const ch = terminalChannels.find((c) => c.id === activeTerminalChannelId);
         if (ch && ch.mode !== "group") {
           ch.characterId = char.id;
           ch.name = char.name;
@@ -1745,11 +1876,30 @@ document.addEventListener("DOMContentLoaded", () => {
     transmissionCharacterGrid.innerHTML = "";
 
     const query = (transmissionCharacterSearch ? transmissionCharacterSearch.value.trim().toLowerCase() : "");
-    const charList = Object.values(CHARACTERS);
+    const charList = getSortedCharList();
+
+    if ((modalFilter === "all" || modalFilter === "custom") && !query && window.RWXCustomCharacters) {
+      transmissionCharacterGrid.appendChild(createCustomAddCard(() => {
+        window.RWXCustomCharacters.openModal({
+          mode: "character",
+          onSave: (newChar) => {
+            if (!newChar) return;
+            if (modalMode === "direct") {
+              modalSelectedCharId = newChar.id;
+            } else if (!modalGroupParticipants.includes(newChar.id)) {
+              modalGroupParticipants.push(newChar.id);
+              renderModalSelectedChips();
+            }
+            renderModalCharacterGrid();
+          }
+        });
+      }));
+    }
 
     const filtered = charList.filter((c) => {
-      if (modalFilter === "operators" && c.isNpc) return false;
+      if (modalFilter === "operators" && (c.isNpc || c.isCustom)) return false;
       if (modalFilter === "npcs" && !c.isNpc) return false;
+      if (modalFilter === "custom" && !c.isCustom) return false;
       if (query && !c.name.toLowerCase().includes(query)) return false;
       return true;
     });
@@ -1760,7 +1910,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : modalGroupParticipants.includes(char.id);
 
       const card = document.createElement("div");
-      card.className = `transmission-char-card ${isSelected ? "selected" : ""}`;
+      card.className = `transmission-char-card ${isSelected ? "selected" : ""} ${char.isCustom ? "is-custom-unit" : ""}`;
       card.dataset.id = char.id;
 
       let badgeHtml = "";
@@ -1768,14 +1918,39 @@ document.addEventListener("DOMContentLoaded", () => {
         const idx = modalGroupParticipants.indexOf(char.id) + 1;
         badgeHtml = `<span class="transmission-char-card__badge">${idx}</span>`;
       }
+      const editBtnHtml = char.isCustom
+        ? `<button type="button" class="transmission-char-edit-btn" title="Edit or delete ${escapeHtml(char.name)}" aria-label="Edit ${escapeHtml(char.name)}">&#9998;</button>`
+        : "";
 
       card.innerHTML = `
         <div class="transmission-char-card__avatar">
-          <img src="${char.avatar}" alt="${char.name}">
+          <img src="${char.avatar}" alt="${escapeHtml(char.name)}">
         </div>
-        <span class="transmission-char-card__name">${char.name}</span>
+        <span class="transmission-char-card__name">${escapeHtml(char.name)}</span>
         ${badgeHtml}
+        ${editBtnHtml}
       `;
+
+      const editBtn = card.querySelector(".transmission-char-edit-btn");
+      if (editBtn && window.RWXCustomCharacters) {
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          window.RWXCustomCharacters.openModal({
+            mode: "character",
+            editId: char.id,
+            onSave: (updated) => {
+              syncCustomCharAcrossChannels(updated);
+              renderModalCharacterGrid();
+              renderModalSelectedChips();
+            },
+            onDelete: (delId) => {
+              handleCustomCharDeleted(delId);
+              renderModalCharacterGrid();
+              renderModalSelectedChips();
+            }
+          });
+        });
+      }
 
       card.addEventListener("click", () => {
         if (modalMode === "direct") {
@@ -1843,7 +2018,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messages: [],
         choices: []
       };
-      terminalChannels.push(newCh);
+      terminalChannels.unshift(newCh);
       selectTerminalChannel(newId);
     } else {
       const participants = modalGroupParticipants.length > 0 ? [...modalGroupParticipants] : ["laevatain", "chen"];
@@ -1859,9 +2034,12 @@ document.addEventListener("DOMContentLoaded", () => {
         messages: [],
         choices: []
       };
-      terminalChannels.push(newCh);
+      terminalChannels.unshift(newCh);
       selectTerminalChannel(newId);
     }
+
+    const sessionScroll = document.querySelector(".terminal-session-scroll");
+    if (sessionScroll) sessionScroll.scrollTop = 0;
 
     closeTransmissionModal();
   }
@@ -2214,9 +2392,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    document.querySelectorAll(".transmission-filter-btn").forEach((btn) => {
+    document.querySelectorAll("#new-transmission-modal .transmission-filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".transmission-filter-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#new-transmission-modal .transmission-filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         modalFilter = btn.dataset.filter || "all";
         renderModalCharacterGrid();
@@ -2261,6 +2439,37 @@ document.addEventListener("DOMContentLoaded", () => {
         updateUserButtons();
         renderConversation();
         savePersistentState();
+      });
+    }
+
+    if (userBtnCustom && window.RWXCustomCharacters) {
+      userBtnCustom.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const hasCustom = Boolean(USERS.custom_user);
+        if (!hasCustom || state.activeUser === "custom_user") {
+          window.RWXCustomCharacters.openModal({
+            mode: "user",
+            onSave: () => {
+              state.activeUser = "custom_user";
+              state.currentSender = "outgoing";
+              updateUserButtons();
+              renderConversation();
+              savePersistentState();
+            },
+            onDelete: () => {
+              state.activeUser = "endminf";
+              updateUserButtons();
+              renderConversation();
+              savePersistentState();
+            }
+          });
+        } else {
+          state.activeUser = "custom_user";
+          state.currentSender = "outgoing";
+          updateUserButtons();
+          renderConversation();
+          savePersistentState();
+        }
       });
     }
 
@@ -3024,7 +3233,7 @@ document.addEventListener("DOMContentLoaded", () => {
           onclone: (cloned) => { cloned.style.transform = "none"; }
         });
 
-        downloadDataUrl(dataUrl, "RWX-Terminal-Screen.png");
+        downloadDataUrl(dataUrl, "RWX-Terminal-OnePage.png");
 
       } else if (state.exportMode === "paged") {
         const pages = calculatePageScrollPositions();
@@ -3196,14 +3405,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateStr = `${yyyy}-${mm}-${dd}`;
     const filename = `RWX-Terminal-Scenario-${dateStr}.json`;
 
+    const customBundle = window.RWXCustomCharacters ? window.RWXCustomCharacters.exportCustomData() : {};
     const exportData = {
       app: "RWX Baker",
       mode: "terminal",
-      version: "1.0",
+      version: "1.1",
       savedAt: now.toISOString(),
       activeUser: state.activeUser,
       activeTerminalChannelId: activeTerminalChannelId,
-      terminalChannels: terminalChannels
+      terminalChannels: terminalChannels,
+      customCharacters: customBundle.customCharacters || {},
+      customUser: customBundle.customUser || null
     };
 
     const jsonString = JSON.stringify(exportData, null, 2);
@@ -3240,8 +3452,12 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
+        if (window.RWXCustomCharacters) {
+          window.RWXCustomCharacters.importCustomData(data);
+        }
+
         terminalChannels = data.terminalChannels;
-        if (data.activeUser && (data.activeUser === "endminf" || data.activeUser === "endminm")) {
+        if (data.activeUser && isValidUserId(data.activeUser)) {
           state.activeUser = data.activeUser;
         }
 
@@ -3292,9 +3508,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // Status and System Events Popover
+  // status & system events
   function getTerminalStatusActorName() {
     if (state.currentSender === "outgoing") {
+      if (state.activeUser === "custom_user" && USERS.custom_user && USERS.custom_user.name) {
+        return USERS.custom_user.name;
+      }
       return "Endministrator";
     }
     const charObj = CHARACTERS[state.activeCharacterId];
@@ -3406,7 +3625,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Mission Directives in Terminal Mode
+  // mission & quests in terminla mode
   const TERMINAL_MISSION_PRESETS = [
     { title: "Homecoming", location: "North Wuling Exclusion Zone" }
   ];

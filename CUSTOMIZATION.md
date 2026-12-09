@@ -490,6 +490,16 @@ Terminal Mode layout, dimensions, offsets, and colors are defined at `:root` in 
 | `--btn-accent-glow` | `rgba(208, 255, 0, 0.4)` | Global accent glow aura color for active buttons and badges. |
 | `--btn-return-glow` | `rgba(0, 190, 255, 0.45)` | Cyan accent glow aura for the RETURN navigation button. |
 
+#### [RX 11] Chat Avatar Ring Alignment
+
+Controls the optical centering of all avatars (built-in operators, NPCs, Endmin, and custom cropped avatars) inside the in-game circular chat frame (`bg_snscharentry_head_Line.png`):
+
+| Variable | Default Value | Description |
+| :--- | :--- | :--- |
+| `--avatar-frame-shift-x` | `1.2px` | Horizontal nudge for avatars inside `.avatar-frame`, `.char-avatar-frame` (`0.6×`), and the cropper's live chat preview. |
+| `--avatar-frame-shift-y` | `2.2px` | Vertical nudge for avatars inside `.avatar-frame`, `.char-avatar-frame` (`0.6×`), and the cropper's live chat preview. |
+| `--avatar-frame-scale` | `1` | Scale multiplier for avatars inside the chat avatar ring. |
+
 ### 2. Multi-Channel Sessions & Group Sender Formatting
 
 - **Channel Types:** Supports direct 1-on-1 operator transmissions and multi-operator group channels with custom group names and squad avatars (`rwxbaker-assets/deco/group-channel.webp`).

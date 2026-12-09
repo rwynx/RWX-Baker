@@ -60,7 +60,7 @@
           "35 playable operators, 30 NPCs, Male and Female Endministrator, and custom avatars",
           "168 game stickers, 38 Baker emojis, message reactions, and resizable image bubbles",
           "System Status banners and Mission Quest directive cards",
-          "2x PNG export (Full Terminal, Multi-Page, Mobile) and JSON scenario backups"
+          "2x PNG export (Full Terminal, One Page, Multi-Page, Mobile) and JSON scenario backups"
         ],
         "image": "https://baker.rwyn.app/showcase/og-preview.png?v=2",
         "sameAs": [
@@ -136,7 +136,7 @@
   </script>
 
   <link rel="stylesheet" href="rwxbaker-css/style.css?v=20261204_v22">
-  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261206_v24">
+  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261209_v25">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c20ff310-8fca-4a27-af54-efa614b5eb21"></script>
@@ -235,6 +235,7 @@
             <div class="export-mode-group" role="group" aria-label="Export mode">
               <button type="button" class="export-mode-btn export-mode-mobile" data-export-mode="mobile" title="Capture single-column mobile chat">Mobile</button>
               <button type="button" class="export-mode-btn export-mode-terminal active" data-export-mode="terminal" title="Capture full terminal frame with channels">Full Terminal</button>
+              <button type="button" class="export-mode-btn export-mode-screen" data-export-mode="screen" title="Capture only the active chat viewport as a single page">One Page</button>
               <button type="button" class="export-mode-btn export-mode-paged" data-export-mode="paged" title="Capture multi-page slides">Multi-Page</button>
             </div>
             <button type="button" id="btn-export-png" class="export-png-btn" title="Download PNG screenshot">
@@ -324,8 +325,9 @@
               <div class="speaker-card-top">
                 <span class="speaker-freq-tag" id="speaker-freq-endmin">TX // USER</span>
                 <div class="terminal-gender-mini-toggle">
-                  <button type="button" class="gender-mini-btn active" id="terminal-user-endminf" data-user="endminf" title="Switch to Endmin Female">Female</button>
-                  <button type="button" class="gender-mini-btn" id="terminal-user-endminm" data-user="endminm" title="Switch to Endmin Male">Male</button>
+                  <button type="button" class="gender-mini-btn active" id="terminal-user-endminf" data-user="endminf" title="Switch to Endmin Female">F</button>
+                  <button type="button" class="gender-mini-btn" id="terminal-user-endminm" data-user="endminm" title="Switch to Endmin Male">M</button>
+                  <button type="button" class="gender-mini-btn gender-mini-btn-custom" id="terminal-user-custom" data-user="custom_user" title="Create or edit custom User profile">Custom</button>
                 </div>
               </div>
               <div class="speaker-card-body">
@@ -662,7 +664,7 @@
           <li><strong>Direct &amp; Multi-Operator Group Chats:</strong> Run 1-on-1 lines or squad channels with unlimited number of operators, custom group chat names, and 1-click speaker switching.</li>
           <li><strong>Custom Quests &amp; System Status Events:</strong> Add custom Mission Quests (custom quest title and location)! and System Status banners (<code>is now online.</code>, <code>went offline.</code>, <code>joined the group.</code>, or custom text).</li>
           <li><strong>Stickers, Emojis, Reactions &amp; Images:</strong> Built-in 168 game stickers, 38 Baker emojis, emoji reactions on any message. Add custom "choices", send images, resize them! (120px&ndash;480px).</li>
-          <li><strong>2x PNG Exports &amp; JSON Backups:</strong> Export sharp 2x PNGs in Full Terminal, Multi-Page, or Mobile mode, and save or drag &amp; drop <code>.json</code> chats anytime.</li>
+          <li><strong>2x PNG Exports &amp; JSON Backups:</strong> Export sharp 2x PNGs in Full Terminal, One Page, Multi-Page, or Mobile mode, and save or drag &amp; drop <code>.json</code> chats anytime.</li>
           <li><strong>Classic Studio &amp; 100% Local Privacy:</strong> Switch to the compact Tablet/Phone layout anytime. Free, open-source, no ads, no logins, and everything runs locally in your browser.</li>
         </ul>
       </div>
@@ -676,7 +678,7 @@
             <li><strong>Compose Dialogue, Choices &amp; Reactions:</strong> Write messages from either side with 1-click speaker switching, add interactive dialogue choice pills, drop in 168 game stickers and 38 Baker emojis, attach resizable image bubbles, and add emoji reactions to any message.</li>
             <li><strong>Custom Quests &amp; System Status Events:</strong> Insert authentic <strong>Mission Quest cards</strong> with your own custom quest name and location (e.g. <em>Tickle Laevatain // OMV Dijiang, Endmin's Room</em>), plus <strong>System Status banners</strong> (<code>is now online.</code>, <code>went offline.</code>, <code>joined the group.</code>, or any custom text).</li>
             <li><strong>Click to Edit &amp; Drag to Reorder:</strong> Click any bubble, status banner, or mission card directly in the chat preview to edit text, swap speakers, or delete&mdash;or drag items across rows to reorder on the fly.</li>
-            <li><strong>Export 2x PNGs &amp; JSON Backups:</strong> Export crisp 2x PNGs in <strong>Full Terminal</strong> (includes your multi-channel sidebar), <strong>Multi-Page</strong> (numbered slides for long stories), or <strong>Mobile</strong> mode. Click <code>SAVE</code> for a full JSON backup and drag &amp; drop the file onto the window anytime to restore.</li>
+            <li><strong>Export 2x PNGs &amp; JSON Backups:</strong> Export crisp 2x PNGs in <strong>Full Terminal</strong> (includes your multi-channel sidebar), <strong>One Page</strong> (current chat viewport only), <strong>Multi-Page</strong> (numbered slides for long stories), or <strong>Mobile</strong> mode. Click <code>SAVE</code> for a full JSON backup and drag &amp; drop the file onto the window anytime to restore.</li>
           </ol>
         </div>
 
@@ -791,11 +793,12 @@
 
                 <div class="transmission-characters-section">
           <div class="transmission-search-bar">
-            <input type="search" id="transmission-character-search" class="transmission-search-input" placeholder="Search operator or NPC by name...">
+            <input type="search" id="transmission-character-search" class="transmission-search-input" placeholder="Search character...">
             <div class="transmission-filter-tabs">
               <button type="button" class="transmission-filter-btn active" data-filter="all">All</button>
               <button type="button" class="transmission-filter-btn" data-filter="operators">Operators</button>
               <button type="button" class="transmission-filter-btn" data-filter="npcs">NPCs</button>
+              <button type="button" class="transmission-filter-btn" data-filter="custom">Custom</button>
             </div>
           </div>
 
@@ -833,11 +836,12 @@
       <div class="transmission-modal-body">
         <div class="transmission-characters-section">
           <div class="transmission-search-bar">
-            <input type="search" id="terminal-char-search-input" class="transmission-search-input" placeholder="Search operator or NPC by name...">
+            <input type="search" id="terminal-char-search-input" class="transmission-search-input" placeholder="Search character...">
             <div class="transmission-filter-tabs">
               <button type="button" class="transmission-filter-btn active" data-filter="all">All</button>
               <button type="button" class="transmission-filter-btn" data-filter="operators">Operators</button>
               <button type="button" class="transmission-filter-btn" data-filter="npcs">NPCs</button>
+              <button type="button" class="transmission-filter-btn" data-filter="custom">Custom</button>
             </div>
           </div>
           <div class="transmission-character-grid" id="terminal-char-modal-grid">
@@ -943,8 +947,8 @@
             <span class="help-tip-badge">EXPORT</span>
             <div class="help-tip-text">
               <strong>High-Res 2x PNG Export:</strong><br>
-              • <em>Screen:</em> Saves the current visible conversation viewport.<br>
-              • <em>Full Terminal / Full Chat:</em> Captures the complete combined canvas (including the Channels sidebar in Terminal) at crisp 2x resolution.<br>
+              • <em>Full Terminal:</em> Captures the complete combined canvas (including the Channels sidebar) at crisp 2x resolution.<br>
+              • <em>One Page:</em> Saves only the current visible chat viewport as a single page (without the Channels sidebar).<br>
               • <em>Multi-Page:</em> Splits long dialogues into sequential numbered slides with continuity overlap.
             </div>
           </div>
@@ -1022,7 +1026,8 @@
   <script src="rwxbaker-assets/templates/terminal-template.js?v=20261206_v10"></script>
   <script src="rwxbaker-js/tutorial-template.js?v=20261122_v1"></script>
   <script src="rwxbaker-js/characters.js?v=20261122_v1"></script>
-  <script src="rwxbaker-js/terminal.js?v=20261206_v23"></script>
+  <script src="rwxbaker-js/custom-characters.js?v=20261209_v1"></script>
+  <script src="rwxbaker-js/terminal.js?v=20261209_v24"></script>
   <script src="rwxbaker-js/sns-archive.js?v=20261204_v19"></script>
 </body>
 </html>

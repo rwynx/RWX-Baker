@@ -20,75 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
     exportMode: "screen",
   };
 
-  // chat catalog mappedfrom extracted op and npc assets 
-  const CHARACTERS = {
-    // operators
-    typhoeus: { id: "typhoeus", name: "Typhoeus", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0034_typhoea.png", isNpc: false },
-    pelica: { id: "pelica", name: "Perlica", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0004_pelica.png", isNpc: false },
-    chen: { id: "chen", name: "Chen Qianyu", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0005_chen.png", isNpc: false },
-    wolfgard: { id: "wolfgard", name: "Wulfgard", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0006_wolfgd.png", isNpc: false },
-    ikut: { id: "ikut", name: "Arclight", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0007_ikut.png", isNpc: false },
-    azrila: { id: "azrila", name: "Ember", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0009_azrila.png", isNpc: false },
-    seraph: { id: "seraph", name: "Xaihi", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0011_seraph.png", isNpc: false },
-    avywenna: { id: "avywenna", name: "Avywenna", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0012_avywen.png", isNpc: false },
-    angelina: { id: "angelina", name: "Gilberta", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0013_aglina.png", isNpc: false },
-    aurora: { id: "aurora", name: "Aurora", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0014_aurora.png", isNpc: false },
-    lifeng: { id: "lifeng", name: "Li Feng", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0015_lifeng.png", isNpc: false },
-    laevatain: { id: "laevatain", name: "Laevatain", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0016_laevat.png", isNpc: false },
-    yvonne: { id: "yvonne", name: "Yvonne", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0017_yvonne.png", isNpc: false },
-    dapan: { id: "dapan", name: "Da Pan", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0018_dapan.png", isNpc: false },
-    karin: { id: "karin", name: "Akekuri", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0019_karin.png", isNpc: false },
-    meurs: { id: "meurs", name: "Catcher", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0020_meurs.png", isNpc: false },
-    whiten: { id: "whiten", name: "Estella", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0021_whiten.png", isNpc: false },
-    boundary: { id: "boundary", name: "Fluorite", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0022_bounda.png", isNpc: false },
-    antal: { id: "antal", name: "Antal", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0023_antal.png", isNpc: false },
-    deepfin: { id: "deepfin", name: "Alesh", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0024_deepfin.png", isNpc: false },
-    ardelia: { id: "ardelia", name: "Ardelia", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0025_ardelia.png", isNpc: false },
-    lastrite: { id: "lastrite", name: "Last Rite", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0026_lastrite.png", isNpc: false },
-    tangtang: { id: "tangtang", name: "Tangtang", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0027_tangtang.png", isNpc: false },
-    wulfa: { id: "wulfa", name: "Rossi", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0028_wulfa.png", isNpc: false },
-    pograni: { id: "pograni", name: "Pogranichnik", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0029_pograni.png", isNpc: false },
-    zhuangfy: { id: "zhuangfy", name: "Zhuang Fangyi", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0030_zhuangfy.png", isNpc: false },
-    mifu: { id: "mifu", name: "Mi Fu", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0031_mifu.png", isNpc: false },
-    lizhiyan: { id: "lizhiyan", name: "Arcane", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0032_lizhiyan.png", isNpc: false },
-    camille: { id: "camille", name: "Camille", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0033_camille.png", isNpc: false },
-    liino: { id: "liino", name: "Liino", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0035_liino.png", isNpc: false },
-    purrche: { id: "purrche", name: "Purrche", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0038_purrche.png", isNpc: false },
+  // shared operator, NPC & custom character registries (populated by characters.js & custom-characters.js)
+  const CHARACTERS = window.CHARACTERS || {};
 
-    // NPCs
-    npc_ailaizha: { id: "npc_ailaizha", name: "Eliza", avatar: "rwxbaker-assets/avatars/npc/icon_npc_ailaizha_01.png", isNpc: true },
-    npc_aliya: { id: "npc_aliya", name: "Aliya", avatar: "rwxbaker-assets/avatars/npc/icon_npc_aliya_01.png", isNpc: true },
-    npc_andrew: { id: "npc_andrew", name: "Andrew", avatar: "rwxbaker-assets/avatars/npc/icon_npc_andrew_01.png", isNpc: true },
-    npc_angelu: { id: "npc_angelu", name: "Angelu", avatar: "rwxbaker-assets/avatars/npc/icon_npc_angelu_01.png", isNpc: true },
-    npc_buyuan: { id: "npc_buyuan", name: "Buyuan", avatar: "rwxbaker-assets/avatars/npc/icon_npc_buyuan_01.png", isNpc: true },
-    npc_dannier: { id: "npc_dannier", name: "Dannier", avatar: "rwxbaker-assets/avatars/npc/icon_npc_dannier_01.png", isNpc: true },
-    npc_fabian: { id: "npc_fabian", name: "Fabian", avatar: "rwxbaker-assets/avatars/npc/icon_npc_fabian_01.png", isNpc: true },
-    npc_geyipu: { id: "npc_geyipu", name: "Geyipu", avatar: "rwxbaker-assets/avatars/npc/icon_npc_geyipu_01.png", isNpc: true },
-    npc_hanfang: { id: "npc_hanfang", name: "Hanfang", avatar: "rwxbaker-assets/avatars/npc/icon_npc_hanfang_01.png", isNpc: true },
-    npc_hansi: { id: "npc_hansi", name: "Hansi", avatar: "rwxbaker-assets/avatars/npc/icon_npc_hansi_01.png", isNpc: true },
-    npc_hateman: { id: "npc_hateman", name: "Hateman", avatar: "rwxbaker-assets/avatars/npc/icon_npc_hateman_01.png", isNpc: true },
-    npc_helao: { id: "npc_helao", name: "Helao", avatar: "rwxbaker-assets/avatars/npc/icon_npc_helao_01.png", isNpc: true },
-    npc_hongbo: { id: "npc_hongbo", name: "Hongbo", avatar: "rwxbaker-assets/avatars/npc/icon_npc_hongbo_01.png", isNpc: true },
-    npc_kelao: { id: "npc_kelao", name: "Kelao", avatar: "rwxbaker-assets/avatars/npc/icon_npc_kelao_01.png", isNpc: true },
-    npc_lakuier: { id: "npc_lakuier", name: "Lakuier", avatar: "rwxbaker-assets/avatars/npc/icon_npc_lakuier_01.png", isNpc: true },
-    npc_lameng: { id: "npc_lameng", name: "Lameng", avatar: "rwxbaker-assets/avatars/npc/icon_npc_lameng_01.png", isNpc: true },
-    npc_liushuyun: { id: "npc_liushuyun", name: "Liu Shuyun", avatar: "rwxbaker-assets/avatars/npc/icon_npc_liushuyun_01.png", isNpc: true },
-    npc_luoman: { id: "npc_luoman", name: "Luoman", avatar: "rwxbaker-assets/avatars/npc/icon_npc_luoman_01.png", isNpc: true },
-    npc_madina: { id: "npc_madina", name: "Madina", avatar: "rwxbaker-assets/avatars/npc/icon_npc_madina_01.png", isNpc: true },
-    npc_muhui: { id: "npc_muhui", name: "Muhui", avatar: "rwxbaker-assets/avatars/npc/icon_npc_muhui_01.png", isNpc: true },
-    npc_nufuman: { id: "npc_nufuman", name: "Nufuman", avatar: "rwxbaker-assets/avatars/npc/icon_npc_nufuman_01.png", isNpc: true },
-    npc_qinjc: { id: "npc_qinjc", name: "Qin Jingcheng", avatar: "rwxbaker-assets/avatars/npc/icon_npc_qinjc_01.png", isNpc: true },
-    npc_shenjiaoe: { id: "npc_shenjiaoe", name: "Shenjiaoe", avatar: "rwxbaker-assets/avatars/npc/icon_npc_shenjiaoe_01.png", isNpc: true },
-    npc_fiona: { id: "npc_fiona", name: "Fiona", avatar: "rwxbaker-assets/avatars/npc/icon_npc_spl_fiona_01.png", isNpc: true },
-    npc_suosi: { id: "npc_suosi", name: "Suosi", avatar: "rwxbaker-assets/avatars/npc/icon_npc_suosi_01.png", isNpc: true },
-    npc_swordmaster: { id: "npc_swordmaster", name: "Swordmaster", avatar: "rwxbaker-assets/avatars/npc/icon_npc_swordmaster_01.png", isNpc: true },
-    npc_weixidong: { id: "npc_weixidong", name: "Wei Xidong", avatar: "rwxbaker-assets/avatars/npc/icon_npc_weixidong_01.png", isNpc: true },
-    npc_wuduanxue: { id: "npc_wuduanxue", name: "Wu Duanxue", avatar: "rwxbaker-assets/avatars/npc/icon_npc_wuduanxue_01.png", isNpc: true },
-    npc_xiaona: { id: "npc_xiaona", name: "Xiaona", avatar: "rwxbaker-assets/avatars/npc/icon_npc_xiaona_01.png", isNpc: true },
-    npc_yalishanda: { id: "npc_yalishanda", name: "Alexander", avatar: "rwxbaker-assets/avatars/npc/icon_npc_yalishanda_01.png", isNpc: true },
-  };
-
-  const USERS = {
+  const USERS = window.USERS || {
     endminf: { id: "endminf", name: "Endmin (F)", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0003_endminf.png" },
     endminm: { id: "endminm", name: "Endmin (M)", avatar: "rwxbaker-assets/avatars/operator/icon_round_chr_0002_endminm.png" },
   };
@@ -363,11 +298,54 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function isValidClassicUserId(id) {
+    return id === "endminf" || id === "endminm" || (id === "custom_user" && Boolean(USERS.custom_user));
+  }
+
+  function getSortedClassicCharacters() {
+    const all = Object.values(CHARACTERS);
+    return [...all.filter((c) => c.isCustom), ...all.filter((c) => !c.isCustom)];
+  }
+
   function renderCharacterList(filterText = "") {
     characterListEl.innerHTML = "";
     const lowerFilter = filterText.toLowerCase().trim();
 
-    Object.values(CHARACTERS).forEach((char) => {
+    if (!lowerFilter && window.RWXCustomCharacters) {
+      const addItem = document.createElement("div");
+      addItem.className = "character-item character-item--custom-add";
+      addItem.title = "Create a custom character with your own name and cropped avatar";
+      addItem.innerHTML = `
+        <div class="char-info">
+          <div class="char-avatar-frame classic-custom-add-circle">
+            <span class="classic-custom-plus" aria-hidden="true">+</span>
+          </div>
+          <span class="char-name">CUSTOM CHARACTER</span>
+        </div>
+      `;
+      addItem.addEventListener("click", () => {
+        window.RWXCustomCharacters.openModal({
+          mode: "character",
+          onSave: (newChar) => {
+            if (!newChar) return;
+            if (state.conversationMode === "group") {
+              if (!state.groupParticipantIds.includes(newChar.id)) {
+                state.groupParticipantIds.push(newChar.id);
+              }
+              state.activeCharacterId = newChar.id;
+              renderGroupParticipants();
+            } else {
+              state.activeCharacterId = newChar.id;
+            }
+            renderCharacterList(filterText);
+            updateUI();
+          }
+        });
+      });
+      characterListEl.appendChild(addItem);
+    }
+
+    getSortedClassicCharacters().forEach((char) => {
       const displayName = char.isNpc ? `[NPC] ${char.name}` : char.name;
 
       if (lowerFilter && !displayName.toLowerCase().includes(lowerFilter)) {
@@ -376,20 +354,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const item = document.createElement("div");
       item.classList.add("character-item");
+      if (char.isCustom) item.classList.add("is-custom-unit");
       const isInGroup = state.conversationMode === "group" && state.groupParticipantIds.includes(char.id);
       if (char.id === state.activeCharacterId || isInGroup) {
         item.classList.add("active");
       }
 
+      const safeName = String(displayName).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const editBtnHtml = char.isCustom
+        ? `<button type="button" class="classic-char-edit-btn" title="Edit or delete ${safeName}" aria-label="Edit ${safeName}">&#9998;</button>`
+        : "";
+
       item.innerHTML = `
         <div class="char-info">
           <div class="char-avatar-frame">
-            <img class="char-avatar-img" src="${char.avatar}" alt="${char.name}">
+            <img class="char-avatar-img" src="${char.avatar}" alt="${safeName}">
           </div>
-          <span class="char-name">${displayName}</span>
+          <span class="char-name">${safeName}</span>
         </div>
-        ${(char.id === state.activeCharacterId || isInGroup) ? '<span class="active-badge">Active</span>' : ''}
+        <div class="classic-char-right-actions">
+          ${editBtnHtml}
+          ${(char.id === state.activeCharacterId || isInGroup) ? '<span class="active-badge">Active</span>' : ''}
+        </div>
       `;
+
+      const editBtn = item.querySelector(".classic-char-edit-btn");
+      if (editBtn && window.RWXCustomCharacters) {
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          window.RWXCustomCharacters.openModal({
+            mode: "character",
+            editId: char.id,
+            onSave: () => {
+              renderCharacterList(filterText);
+              renderGroupParticipants();
+              updateUI();
+            },
+            onDelete: (delId) => {
+              state.groupParticipantIds = state.groupParticipantIds.filter((id) => id !== delId);
+              if (state.activeCharacterId === delId) {
+                state.activeCharacterId = state.groupParticipantIds[0] || "pelica";
+              }
+              renderCharacterList(filterText);
+              renderGroupParticipants();
+              updateUI();
+            }
+          });
+        });
+      }
 
       item.addEventListener("click", () => {
         if (state.conversationMode === "group") {
@@ -440,6 +452,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (terminalChatHeaderName) {
       terminalChatHeaderName.textContent = chatHeaderName.textContent;
+    }
+
+    const customUserBtn = document.getElementById("classic-user-custom");
+    if (customUserBtn) {
+      const cu = USERS.custom_user;
+      const cuAvatar = document.getElementById("classic-user-custom-avatar");
+      const cuLabel = document.getElementById("classic-user-custom-label");
+      const cuLabelMob = document.getElementById("classic-user-custom-label-mobile");
+      if (cuAvatar) cuAvatar.src = cu ? cu.avatar : "rwxbaker-assets/deco/group-channel.webp";
+      if (cuLabel) cuLabel.textContent = cu ? cu.name : "Custom";
+      if (cuLabelMob) cuLabelMob.textContent = cu ? cu.name : "Custom";
+      customUserBtn.title = (state.activeUser === "custom_user" && cu)
+        ? "Click again to edit Custom User profile"
+        : (cu ? `Switch to ${cu.name}` : "Create Custom User profile");
     }
 
     const userBtns = userSwitcher.querySelectorAll(".user-btn");
@@ -1596,10 +1622,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     userSwitcher.addEventListener("click", (e) => {
       const btn = e.target.closest(".user-btn");
-      if (btn) {
-        state.activeUser = btn.dataset.user;
-        updateUI();
+      if (!btn) return;
+      if (btn.dataset.user === "custom_user" && window.RWXCustomCharacters) {
+        const hasCustom = Boolean(USERS.custom_user);
+        if (!hasCustom || state.activeUser === "custom_user") {
+          window.RWXCustomCharacters.openModal({
+            mode: "user",
+            onSave: () => {
+              state.activeUser = "custom_user";
+              updateUI();
+            },
+            onDelete: () => {
+              state.activeUser = "endminf";
+              updateUI();
+            }
+          });
+          return;
+        }
       }
+      state.activeUser = btn.dataset.user;
+      updateUI();
     });
 
     btnSenderChar.addEventListener("click", () => {
@@ -2857,9 +2899,40 @@ document.addEventListener("DOMContentLoaded", () => {
     transmissionCharacterGrid.innerHTML = "";
 
     const query = (transmissionCharacterSearch ? transmissionCharacterSearch.value : "").toLowerCase().trim();
-    const chars = Object.values(CHARACTERS).filter((char) => {
-      if (modalFilter === "operators" && char.isNpc) return false;
+    if ((modalFilter === "all" || modalFilter === "custom") && !query && window.RWXCustomCharacters) {
+      const addCard = document.createElement("div");
+      addCard.className = "transmission-char-card transmission-char-card--custom-add";
+      addCard.title = "Create a custom character with your own name and cropped avatar";
+      addCard.innerHTML = `
+        <div class="transmission-char-card__avatar transmission-custom-add-circle">
+          <span class="transmission-custom-plus" aria-hidden="true">+</span>
+        </div>
+        <div class="transmission-char-card__name">CUSTOM</div>
+      `;
+      addCard.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.RWXCustomCharacters.openModal({
+          mode: "character",
+          onSave: (newChar) => {
+            if (!newChar) return;
+            if (modalMode === "direct") {
+              modalSelectedCharId = newChar.id;
+            } else if (!modalGroupParticipants.includes(newChar.id)) {
+              modalGroupParticipants.push(newChar.id);
+              renderModalSelectedChips();
+            }
+            renderModalCharacterGrid();
+            renderCharacterList(characterSearchInput ? characterSearchInput.value : "");
+          }
+        });
+      });
+      transmissionCharacterGrid.appendChild(addCard);
+    }
+
+    const chars = getSortedClassicCharacters().filter((char) => {
+      if (modalFilter === "operators" && (char.isNpc || char.isCustom)) return false;
       if (modalFilter === "npcs" && !char.isNpc) return false;
+      if (modalFilter === "custom" && !char.isCustom) return false;
       if (query && !char.name.toLowerCase().includes(query)) return false;
       return true;
     });
@@ -2870,14 +2943,42 @@ document.addEventListener("DOMContentLoaded", () => {
         : modalGroupParticipants.includes(char.id);
 
       const card = document.createElement("div");
-      card.className = `transmission-char-card ${isSelected ? "selected" : ""}`;
+      card.className = `transmission-char-card ${isSelected ? "selected" : ""} ${char.isCustom ? "is-custom-unit" : ""}`;
+      const editBtnHtml = char.isCustom
+        ? `<button type="button" class="transmission-char-edit-btn" title="Edit or delete" aria-label="Edit">&#9998;</button>`
+        : "";
       card.innerHTML = `
         <div class="transmission-char-card__avatar">
           <img src="${char.avatar}" alt="${char.name}">
         </div>
         <div class="transmission-char-card__name">${char.name}</div>
         ${isSelected ? '<span class="transmission-char-card__badge">✓</span>' : ""}
+        ${editBtnHtml}
       `;
+
+      const editBtn = card.querySelector(".transmission-char-edit-btn");
+      if (editBtn && window.RWXCustomCharacters) {
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          window.RWXCustomCharacters.openModal({
+            mode: "character",
+            editId: char.id,
+            onSave: () => {
+              renderModalCharacterGrid();
+              renderCharacterList(characterSearchInput ? characterSearchInput.value : "");
+              updateUI();
+            },
+            onDelete: (delId) => {
+              modalGroupParticipants = modalGroupParticipants.filter((id) => id !== delId);
+              if (modalSelectedCharId === delId) modalSelectedCharId = "pelica";
+              renderModalCharacterGrid();
+              renderModalSelectedChips();
+              renderCharacterList(characterSearchInput ? characterSearchInput.value : "");
+              updateUI();
+            }
+          });
+        });
+      }
 
       card.addEventListener("click", () => {
         if (modalMode === "direct") {
@@ -3828,10 +3929,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateStr = `${yyyy}-${mm}-${dd}`;
     const filename = `RWX-BakerChatWith-${safeCharName}-${dateStr}.json`;
 
+    const customBundle = window.RWXCustomCharacters ? window.RWXCustomCharacters.exportCustomData() : {};
     const exportData = {
       app: "RWX Baker",
       mode: "tablet",
-      version: "1.0",
+      version: "1.1",
       savedAt: now.toISOString(),
       activeUser: state.activeUser,
       activeCharacterId: state.activeCharacterId,
@@ -3840,6 +3942,8 @@ document.addEventListener("DOMContentLoaded", () => {
       groupName: state.groupName || "",
       choices: state.choices || [],
       messages: state.messages || [],
+      customCharacters: customBundle.customCharacters || {},
+      customUser: customBundle.customUser || null,
     };
 
     const jsonString = JSON.stringify(exportData, null, 2);
@@ -3877,7 +3981,11 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        if (data.activeUser && (data.activeUser === "endminf" || data.activeUser === "endminm")) {
+        if (window.RWXCustomCharacters) {
+          window.RWXCustomCharacters.importCustomData(data);
+        }
+
+        if (data.activeUser && isValidClassicUserId(data.activeUser)) {
           state.activeUser = data.activeUser;
         }
 
@@ -3969,7 +4077,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      state.activeUser = (data.activeUser === "endminf" || data.activeUser === "endminm") ? data.activeUser : "endminf";
+      state.activeUser = isValidClassicUserId(data.activeUser) ? data.activeUser : "endminf";
       state.activeCharacterId = (data.activeCharacterId && CHARACTERS[data.activeCharacterId]) ? data.activeCharacterId : null;
       state.conversationMode = data.conversationMode || "direct";
       state.groupParticipantIds = Array.isArray(data.groupParticipantIds) ? data.groupParticipantIds : [];
