@@ -76,7 +76,7 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
   - **Screen Mode:** Captures the current visible frame. Set as default, captures the render on the screen at that moment.
   - **Full Chat Mode:** Stitches the entire conversation from start to finish into a single continuous image.<br>Not recommended for very long conversations. For those try Multi-Page mode instead. 
   - **Multi-Page Mode:** Automatically segments long conversations into sequential slides (`RWX-Baker-1.png`, `RWX-Baker-2.png`, etc.) with continuity overlap for social media carousels.
-  - **Anti-Leak Telemetry Stamp:** Exports and live viewports automatically include a subtle Endfield OS telemetry stamp (`/// BAKER.RWYN.APP`, `baker.rwyn.app // RWX`, `[RWX] baker.rwyn.app`, `// RWX.SYS-01`, or `RWX // BKR ■ 01`) to verify fan/community origin.<br><br>Click on the HINTS button see more tips about these export options.<br><br>
+  - **Anti-Leak Telemetry Stamp:** Exports and live viewports automatically include a subtle Endfield OS URL telemetry stamp (`/// BAKER.RWYN.APP`, `baker.rwyn.app // RWX`, `[RWX] baker.rwyn.app`, `// baker.rwyn.app [TERMINAL]`, or `// RWX.SYS-01 [baker.rwyn.app]`) to verify fan/community origin.<br><br>Click on the HINTS button see more tips about these export options.<br><br>
   ![ExampleExportOptions](showcase/export-options.gif)
 - **Dual Viewports & Terminal Mode:**
   - **Tablet & Phone Viewports:** Switch seamlessly between standard **Tablet** (default in-game aspect ratio) and compact **Phone** mode.

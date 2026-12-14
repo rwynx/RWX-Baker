@@ -260,13 +260,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // anti-temper guard (do not fucking remove this)
   const WATERMARK_ASSETS = [
     "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
-    "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
-    "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v1-telemetry.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v4-minimal.png"
+    "rwxbaker-assets/watermarks/watermark-v13-url-telemetry.png",
+    "rwxbaker-assets/watermarks/watermark-v14-url-sys.png"
   ];
   let activeWatermarkSrc = WATERMARK_ASSETS[Math.floor(Math.random() * WATERMARK_ASSETS.length)];
 

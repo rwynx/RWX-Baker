@@ -182,18 +182,20 @@ To distinguish generated dialogue from official game assets and prevent misleadi
 
 ### Design Variations
 
-Eight Endfield OS styled watermark stamps are bundled in `rwxbaker-assets/watermarks/` (including 3 high-DPI URL variants weighted at 75% combined probability alongside classic `v1`/`v4` at 25%):
+Ten Endfield OS styled watermark stamps are bundled in `rwxbaker-assets/watermarks/` (5 high-DPI URL variants actively rotated in production at 20% each, plus 5 classic legacy variants preserved in assets and `watermark-styles.html` for custom forks):
 
 | Variation | Asset Filename | Label / Text | Dimensions | Default Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **V1: Telemetry Strip** | `watermark-v1-telemetry.png` | `// RWX.SYS-01 [TERMINAL]` | 177 × 36 px | Active (12.5% weighted) |
-| **V2: Corner HUD** | `watermark-v2-corner-hud.png` | `[RWX.OS // TELEMETRY]` | 240 × 48 px | Bundled in assets |
-| **V3: R Glass Badge** | `watermark-v3-badge.png` | `[R] RWX BAKER // GEN` | 260 × 36 px | Bundled in assets |
-| **V4: Minimal Stencil** | `watermark-v4-minimal.png` | `RWX // BKR ■ 01` | 180 × 30 px | Active (12.5% weighted) |
-| **V5: Live Comms GIF** | `freq-panel.gif` | `FREQ // 142.85 MHz [LIVE]` | 247 × 43 px | Animated GIF (Cycles telemetry every 3-4s) |
-| **V10: URL Tricolor** | `watermark-v10-url-tricolor.png` | `/// BAKER.RWYN.APP` + 3-color bar | 261 × 57 px (2x) | Active (25% weighted) |
-| **V11: URL Clean** | `watermark-v11-url-clean.png` | `■ baker.rwyn.app // RWX` | 289 × 60 px (2x) | Active (25% weighted) |
-| **V12: URL RWX Tag** | `watermark-v12-url-rwxtag.png` | `[RWX] baker.rwyn.app` | 261 × 60 px (2x) | Active (25% weighted) |
+| **V1: Telemetry Strip** | `watermark-v1-telemetry.png` | `// RWX.SYS-01 [TERMINAL]` | 177 × 36 px | Bundled (Watermark Lab) |
+| **V2: Corner HUD** | `watermark-v2-corner-hud.png` | `[RWX.OS // TELEMETRY]` | 240 × 48 px | Bundled (Watermark Lab) |
+| **V3: R Glass Badge** | `watermark-v3-badge.png` | `[R] RWX BAKER // GEN` | 260 × 36 px | Bundled (Watermark Lab) |
+| **V4: Minimal Stencil** | `watermark-v4-minimal.png` | `RWX // BKR ■ 01` | 180 × 30 px | Bundled (Watermark Lab) |
+| **V5: Live Comms GIF** | `freq-panel.gif` | `FREQ // 142.85 MHz [LIVE]` | 247 × 43 px | Animated GIF (Watermark Lab) |
+| **V10: URL Tricolor** | `watermark-v10-url-tricolor.png` | `/// BAKER.RWYN.APP` + 3-color bar | 261 × 57 px (2x) | Active (20% rotation) |
+| **V11: URL Clean** | `watermark-v11-url-clean.png` | `■ baker.rwyn.app // RWX` | 289 × 60 px (2x) | Active (20% rotation) |
+| **V12: URL RWX Tag** | `watermark-v12-url-rwxtag.png` | `[RWX] baker.rwyn.app` | 261 × 60 px (2x) | Active (20% rotation) |
+| **V13: URL Telemetry** | `watermark-v13-url-telemetry.png` | `■ // baker.rwyn.app [TERMINAL]` | 441 × 60 px (2x) | Active (20% rotation) |
+| **V14: URL RWX.SYS** | `watermark-v14-url-sys.png` | `■ // RWX.SYS-01 [baker.rwyn.app]` | 438 × 60 px (2x) | Active (20% rotation) |
 
 > [!NOTE]
 > **Design V5 (Live Comms Telemetry):** Unlike the static watermark stamps, `freq-panel.gif` is an animated GIF that dynamically cycles radio transceiver frequencies (`142.85 MHz`, `218.40 MHz`, etc.), channels (`CH-01 // ALPHA`, `CH-04 // ENDMIN`, `OPERATOR`, `TALOS-RELAY`), and animated signal meter bars every 3-4 seconds. Ideal for animated previews or live screen mockups.
@@ -391,7 +393,7 @@ Terminal Mode layout, dimensions, offsets, and colors are defined at `:root` in 
 | `--terminal-channels-blur` | `14px` | Backdrop blur intensity for the channels column. |
 | `--terminal-channels-opacity` | `1` | Overall channels column opacity. |
 | `--terminal-sidebar-gap` | `12px` | Vertical gap between Channels panel and Active Transmitter controls. |
-| `--terminal-channels-max-height` | `418px` | Height limit for Channels section (fits 4 session cards before scrolling). |
+| `--terminal-channels-max-height` | `414px` | Height limit for Channels section (fits 4 session cards before scrolling; auto-capped at `54%` on shorter screens). |
 | `--terminal-session-card-height` | `76px` | Height of each session card item. |
 | `--terminal-session-card-opacity` | `1` | Session card base opacity. |
 | `--terminal-session-title-size` | `15px` | Channel operator / squad title font size. |
@@ -432,12 +434,14 @@ Terminal Mode layout, dimensions, offsets, and colors are defined at `:root` in 
 | `--watermark-max-width` | `148px` | Display max width for `v4-minimal`. |
 | `--watermark-v1-max-width` | `177px` | Display max width for `v1-telemetry`. |
 | `--watermark-v1-top` | `65px` | Vertical offset for `v1-telemetry`. |
-| `--watermark-url-top` | `63px` | Vertical offset for 2x URL stamps (`v10`, `v11`, `v12`). |
-| `--watermark-url-opacity` | `0.62` | Opacity for URL stamps (`0` to `1`). |
+| `--watermark-url-top` | `63px` | Vertical offset for 2x URL stamps (`v10`–`v14`). |
+| `--watermark-url-opacity` | `0.56` | Opacity for URL stamps (`0` to `1`). |
 | `--watermark-v10-max-width` | `140px` | Display max width for `v10-url-tricolor`. |
 | `--watermark-v11-max-width` | `156px` | Display max width for `v11-url-clean`. |
 | `--watermark-v12-max-width` | `146px` | Display max width for `v12-url-rwxtag`. |
-| `--watermark-opacity` | `0.50` | Base watermark stamp opacity (`0` to `1`). |
+| `--watermark-v13-max-width` | `182px` | Display max width for `v13-url-telemetry`. |
+| `--watermark-v14-max-width` | `180px` | Display max width for `v14-url-sys`. |
+| `--watermark-opacity` | `0.55` | Base watermark stamp opacity (`0` to `1`). |
 
 #### [RX 7] Message Bubbles, Typography & Vertical Padding Tuning
 

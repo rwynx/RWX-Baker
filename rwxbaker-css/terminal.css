@@ -32,7 +32,7 @@
   --terminal-channels-blur: 14px;             /* Channels column glass blur intensity */
   --terminal-channels-opacity: 1;             /* Overall channels column opacity */
   --terminal-sidebar-gap: 12px;               /* Vertical gap between Channels card and Controls card */
-  --terminal-channels-max-height: 326px;      /* Height limit for Channels section (fits 3 session cards) */
+  --terminal-channels-max-height: 414px;      /* Height limit for Channels section (fits 4 session cards) */
 
   /* [SESSION CARDS (CHANNEL LIST ITEMS)] */
   --terminal-session-card-height: 76px;       /* Height of each session card */
@@ -79,11 +79,13 @@
   --watermark-v1-max-width: 177px;            /* v1-telemetry stamp max width (default: 177px) */
   --watermark-v1-top: 65px;                   /* v1-telemetry vertical offset (default: 65px) */
   --watermark-url-top: 63px;                  /* URL stamp vertical offset (default: 63px) */
-  --watermark-url-opacity: 0.62;              /* URL stamp opacity (0 to 1) */
+  --watermark-url-opacity: 0.56;              /* URL stamp opacity (0 to 1) */
   --watermark-v10-max-width: 140px;           /* v10-url-tricolor max width (default: 140px) */
   --watermark-v11-max-width: 156px;           /* v11-url-clean max width (default: 156px) */
   --watermark-v12-max-width: 146px;           /* v12-url-rwxtag max width (default: 146px) */
-  --watermark-opacity: 0.50;                  /* Stamp opacity (0 to 1) */
+  --watermark-v13-max-width: 182px;           /* v13-url-telemetry max width (default: 182px) */
+  --watermark-v14-max-width: 180px;           /* v14-url-sys max width (default: 180px) */
+  --watermark-opacity: 0.55;                  /* Stamp opacity (0 to 1) */
 
   /* ========================================================================
      [RX 7: TERMINAL MESSAGE BUBBLES & SIZING]
@@ -937,7 +939,7 @@ body.terminal-standalone-page {
 .terminal-channels-panel {
   flex: 0 0 auto;
   min-height: 140px;
-  max-height: var(--terminal-channels-max-height, 326px);
+  max-height: min(var(--terminal-channels-max-height, 414px), 54%);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -1624,6 +1626,7 @@ body.terminal-standalone-page {
 }
 
 .terminal-context-btn-row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
@@ -3774,7 +3777,7 @@ body.is-resizing-image {
   top: var(--watermark-position-top, 66px);
   right: var(--watermark-position-right, 22px);
   left: auto;
-  opacity: var(--watermark-opacity, 0.50);
+  opacity: var(--watermark-opacity, 0.55);
   pointer-events: none;
   user-select: none;
   z-index: 99;
@@ -3794,7 +3797,7 @@ body.is-resizing-image {
   top: var(--watermark-url-top, 63px);
   right: var(--watermark-position-right, 22px);
   max-width: 152px;
-  opacity: var(--watermark-url-opacity, 0.62);
+  opacity: var(--watermark-url-opacity, 0.56);
 }
 
 .terminal-main-pane .rwx-export-watermark[src*="v10-url-tricolor"] {
@@ -3807,6 +3810,16 @@ body.is-resizing-image {
 
 .terminal-main-pane .rwx-export-watermark[src*="v12-url-rwxtag"] {
   max-width: var(--watermark-v12-max-width, 146px);
+}
+
+.terminal-main-pane .rwx-export-watermark[src*="v13-url-telemetry"] {
+  top: var(--watermark-v1-top, 65px);
+  max-width: var(--watermark-v13-max-width, 182px);
+}
+
+.terminal-main-pane .rwx-export-watermark[src*="v14-url-sys"] {
+  top: var(--watermark-v1-top, 65px);
+  max-width: var(--watermark-v14-max-width, 180px);
 }
 
 #terminal-main-pane.is-exporting {
@@ -4393,6 +4406,11 @@ body.is-resizing-image {
     top: 52px !important;
     right: 16px !important;
     max-width: 126px !important;
+  }
+
+  .terminal-main-pane .rwx-export-watermark[src*="v13-url-telemetry"],
+  .terminal-main-pane .rwx-export-watermark[src*="v14-url-sys"] {
+    max-width: 146px !important;
   }
 
   .terminal-standalone-page .avatar-container,
@@ -6466,4 +6484,56 @@ body.is-resizing-image {
   background-repeat: no-repeat, no-repeat;
   background-position: right 22px bottom 18px, center;
   background-size: 68px 68px, 100% 100%;
+}
+
+/* floating sticker picker popover (matches emoji picker, avoids sidebar scroll) */
+.terminal-stickers-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: rgba(20, 22, 27, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 10px var(--btn-accent-glow, rgba(208, 255, 0, 0.18));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terminal-stickers-popover.hidden {
+  display: none !important;
+}
+
+.terminal-stickers-popover .terminal-stickers-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 8px;
+  max-height: 216px;
+  overflow-y: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.terminal-stickers-popover .terminal-stickers-palette::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-stickers-popover .terminal-stickers-palette::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .terminal-stickers-popover .terminal-stickers-palette {
+    grid-template-columns: repeat(4, 1fr);
+    max-height: 200px;
+  }
 }

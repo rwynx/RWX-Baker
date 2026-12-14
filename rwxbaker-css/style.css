@@ -4023,7 +4023,7 @@ body.legal-page::-webkit-scrollbar-thumb:hover {
   top: var(--watermark-position-top, 73px);
   right: var(--watermark-position-right, 36px);
   left: auto;
-  opacity: var(--watermark-opacity, 0.50);
+  opacity: var(--watermark-opacity, 0.55);
   pointer-events: none;
   user-select: none;
   z-index: 99;
@@ -4032,7 +4032,7 @@ body.legal-page::-webkit-scrollbar-thumb:hover {
 
 .rwx-export-watermark[src*="-url-"] {
   max-width: 152px;
-  opacity: var(--watermark-url-opacity, 0.62);
+  opacity: var(--watermark-url-opacity, 0.56);
 }
 
 .rwx-export-watermark[src*="v10-url-tricolor"] {
@@ -4047,11 +4047,24 @@ body.legal-page::-webkit-scrollbar-thumb:hover {
   max-width: var(--watermark-v12-max-width, 146px);
 }
 
+.rwx-export-watermark[src*="v13-url-telemetry"] {
+  max-width: var(--watermark-v13-max-width, 182px);
+}
+
+.rwx-export-watermark[src*="v14-url-sys"] {
+  max-width: var(--watermark-v14-max-width, 180px);
+}
+
 .phone-mode .rwx-export-watermark {
   top: 3px;
   left: 48px;
   right: auto;
   max-width: 125px;
+}
+
+.phone-mode .rwx-export-watermark[src*="v13-url-telemetry"],
+.phone-mode .rwx-export-watermark[src*="v14-url-sys"] {
+  max-width: 142px;
 }
 
 /* terminal mode layout */

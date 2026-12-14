@@ -135,8 +135,8 @@
   }
   </script>
 
-  <link rel="stylesheet" href="rwxbaker-css/style.css?v=20261204_v22">
-  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261214_v26">
+  <link rel="stylesheet" href="rwxbaker-css/style.css?v=20261214_v23">
+  <link rel="stylesheet" href="rwxbaker-css/terminal.css?v=20261214_v27">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c20ff310-8fca-4a27-af54-efa614b5eb21"></script>
@@ -420,6 +420,14 @@
                 <button type="button" id="btn-terminal-context-stickers-toggle" class="terminal-action-btn secondary">
                   <span>Send Sticker</span>
                 </button>
+
+                <div id="terminal-stickers-popover" class="terminal-stickers-popover hidden">
+                  <div class="terminal-emoji-picker-header">
+                    <span>STICKERS</span>
+                    <button type="button" id="btn-close-terminal-stickers" class="terminal-emoji-picker-close" title="Close" aria-label="Close sticker picker">&times;</button>
+                  </div>
+                  <div id="terminal-stickers-palette" class="terminal-stickers-palette"></div>
+                </div>
               </div>
 
               <div class="terminal-events-grid" id="terminal-events-grid">
@@ -471,9 +479,6 @@
                   </div>
                 </div>
               </div>
-
-              <div id="terminal-stickers-palette" class="terminal-stickers-palette hidden">
-                              </div>
             </div>
 
                         <div id="terminal-context-form-image" class="terminal-context-form hidden">
@@ -578,7 +583,7 @@
       <!-- chat pane -->
       <section id="terminal-main-pane" class="terminal-main-pane">
 
-                <img id="live-watermark-stamp" class="rwx-export-watermark" src="rwxbaker-assets/watermarks/watermark-v1-telemetry.png?v=2" alt="RWX // BKR" aria-hidden="true">
+                <img id="live-watermark-stamp" class="rwx-export-watermark" src="rwxbaker-assets/watermarks/watermark-v13-url-telemetry.png" alt="RWX // BKR" aria-hidden="true">
 
                 <header id="terminal-chat-header" class="terminal-chat-header">
           <img class="terminal-header-seg terminal-header-seg-left" src="rwxbaker-assets/deco/group-header-left.webp" alt="" aria-hidden="true">
@@ -1027,7 +1032,7 @@
   <script src="rwxbaker-js/tutorial-template.js?v=20261122_v1"></script>
   <script src="rwxbaker-js/characters.js?v=20261214_v2"></script>
   <script src="rwxbaker-js/custom-characters.js?v=20261209_v1"></script>
-  <script src="rwxbaker-js/terminal.js?v=20261214_v25"></script>
+  <script src="rwxbaker-js/terminal.js?v=20261214_v26"></script>
   <script src="rwxbaker-js/sns-archive.js?v=20261214_v20"></script>
 </body>
 </html>

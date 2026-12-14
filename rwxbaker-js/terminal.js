@@ -130,6 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnTerminalSendMission = document.getElementById("btn-terminal-send-mission");
   const btnCloseTerminalMissionPopover = document.getElementById("btn-close-terminal-mission-popover");
   const terminalMissionPopoverContainer = document.getElementById("terminal-mission-popover-container");
+  const stickersPopover = document.getElementById("terminal-stickers-popover");
+  const btnCloseTerminalStickers = document.getElementById("btn-close-terminal-stickers");
   const stickersPalette = document.getElementById("terminal-stickers-palette");
 
   const contextImageFile = document.getElementById("terminal-context-image-file");
@@ -1833,6 +1835,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (contextFormChoices) contextFormChoices.classList.toggle("hidden", type !== "choices");
     if (choicesEmojiBar && type !== "choices") choicesEmojiBar.classList.add("hidden");
     if (inlineEmojiBar && type !== "text") inlineEmojiBar.classList.add("hidden");
+    if (stickersPopover && type !== "text") stickersPopover.classList.add("hidden");
     if (contextFormReaction) {
       contextFormReaction.classList.toggle("hidden", type !== "reaction");
       if (type === "reaction") {
@@ -1881,7 +1884,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const item = document.createElement("div");
       item.className = "terminal-sticker-item";
       item.title = "Send Sticker";
-      item.innerHTML = `<img src="${src}" alt="Sticker">`;
+      item.innerHTML = `<img src="${src}" alt="Sticker" loading="lazy">`;
       item.addEventListener("click", () => {
         appendMessage({
           sender: state.currentSender,
@@ -1889,7 +1892,11 @@ document.addEventListener("DOMContentLoaded", () => {
           type: "sticker",
           imageSrc: src
         });
-        stickersPalette.classList.add("hidden");
+        if (stickersPopover) {
+          stickersPopover.classList.add("hidden");
+        } else {
+          stickersPalette.classList.add("hidden");
+        }
         scrollToBottom();
       });
       stickersPalette.appendChild(item);
@@ -2728,10 +2735,34 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-        if (btnContextStickersToggle && stickersPalette) {
-      btnContextStickersToggle.addEventListener("click", () => {
-        stickersPalette.classList.toggle("hidden");
+    if (btnContextStickersToggle && (stickersPopover || stickersPalette)) {
+      const stickerTarget = stickersPopover || stickersPalette;
+      btnContextStickersToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (inlineEmojiBar) inlineEmojiBar.classList.add("hidden");
+        stickerTarget.classList.toggle("hidden");
         populateContextStickers();
+      });
+
+      if (btnCloseTerminalStickers) {
+        btnCloseTerminalStickers.addEventListener("click", (e) => {
+          e.stopPropagation();
+          stickerTarget.classList.add("hidden");
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!stickerTarget.classList.contains("hidden")) {
+          if (!stickerTarget.contains(e.target) && !btnContextStickersToggle.contains(e.target)) {
+            stickerTarget.classList.add("hidden");
+          }
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !stickerTarget.classList.contains("hidden")) {
+          stickerTarget.classList.add("hidden");
+        }
       });
     }
 
@@ -3108,16 +3139,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return scrollPositions;
   }
 
-  // watermark telemetry (weighted: 75% URL, 25% classic)
+  // watermark telemetry (URL-only active rotation)
   const WATERMARK_ASSETS = [
     "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
-    "rwxbaker-assets/watermarks/watermark-v10-url-tricolor.png?v=4",
-    "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v11-url-clean.png?v=2",
     "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v12-url-rwxtag.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v1-telemetry.png?v=2",
-    "rwxbaker-assets/watermarks/watermark-v4-minimal.png"
+    "rwxbaker-assets/watermarks/watermark-v13-url-telemetry.png",
+    "rwxbaker-assets/watermarks/watermark-v14-url-sys.png"
   ];
   let activeWatermarkSrc = WATERMARK_ASSETS[Math.floor(Math.random() * WATERMARK_ASSETS.length)];
 
