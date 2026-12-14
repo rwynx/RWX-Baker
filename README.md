@@ -84,7 +84,7 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
     - **Channels Sidebar (460px):** Multi-channel session list supporting both direct 1-on-1 links and multi-operator group chats.
     - **Independent Save / Load JSON Backups:** Export and import multi-channel terminal setups with drag-and-drop JSON file support, complete with cross-mode safeguards (prevents accidental imports between Tablet and Terminal JSON formats).
     - **Full Terminal, One Page & Multi-Page PNG Export:** Dedicated **Full Terminal** (complete Channels list + active dialogue), **One Page** (current chat viewport only), and **Multi-Page** capture options at crisp 2x resolution with zero capture darkening.<br>
-    - **Import From Game (350+ Real In-Game Dialogues):** Don't feel like typing out a whole real Baker chat from scratch just to remix a meme? Click **`IMPORT FROM GAME`** to browse **356 real in-game operator, group, and NPC dialogues**:
+    - **Import From Game (380+ Real In-Game Dialogues):** Don't feel like typing out a whole real Baker chat from scratch just to remix a meme? Click **`IMPORT FROM GAME`** to browse **386 real in-game operator, group, and NPC dialogues**:
       - **Search & Filter:** Filter by Operators, Groups, or NPCs and search by character, quote, or topic.
       - **Live Branch Switcher:** Preview the full conversation and switch between branching dialogue choices right inside the modal before importing.
       - **1-Click Editable Import:** Load any dialogue as a brand-new channel (`ADD AS NEW CHANNEL`) or swap it into your active channel (`REPLACE CURRENT`) — emojis, reactions, status banners, and mission cards come along automatically, ready to edit or export as 2x PNG.

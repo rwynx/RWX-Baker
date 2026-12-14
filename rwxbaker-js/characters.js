@@ -74,6 +74,9 @@ window.CHARACTERS = {
   npc_wuduanxue: { id: "npc_wuduanxue", name: "Wu Duanxue", avatar: "rwxbaker-assets/avatars/npc/icon_npc_wuduanxue_01.png", isNpc: true },
   npc_xiaona: { id: "npc_xiaona", name: "Xiaona", avatar: "rwxbaker-assets/avatars/npc/icon_npc_xiaona_01.png", isNpc: true },
   npc_yalishanda: { id: "npc_yalishanda", name: "Alexander", avatar: "rwxbaker-assets/avatars/npc/icon_npc_yalishanda_01.png", isNpc: true },
+  npc_daoqi: { id: "npc_daoqi", name: "Lil' Dodge", avatar: "rwxbaker-assets/avatars/npc/icon_npc_daoqi.png", isNpc: true },
+  npc_luojie: { id: "npc_luojie", name: "Roger", avatar: "rwxbaker-assets/avatars/npc/icon_npc_luojie_01.png", isNpc: true },
+  npc_muxing: { id: "npc_muxing", name: "Mu Xing", avatar: "rwxbaker-assets/avatars/npc/icon_npc_muxing.png", isNpc: true },
 };
 
 window.USERS = {

@@ -1,5 +1,5 @@
 (function () {
-  const SNS_TABLE_URL = "rwxbaker-assets/data/sns-dialogs.min.json";
+  const SNS_TABLE_URL = "rwxbaker-assets/data/sns-dialogs.min.json?v=20261214_v2";
   const GENERIC_AVATAR = "rwxbaker-assets/deco/group-channel.webp";
 
   // speaker id -> window.CHARACTERS key
@@ -37,7 +37,11 @@
     sns_chr_0033_camille: "camille",
     sns_chr_0034_typhoea: "typhoeus",
     sns_chr_0035_liino: "liino",
+    sns_chr_0036_jsspsi: "si",
+    sns_chr_0037_minghe: "argentflow",
     sns_chr_0038_purrchena: "purrche",
+    sns_chr_0039_mimino: "mimino",
+    sns_chr_0040_sweetpie: "kay",
     sns_chr_angelu_sm1l7m1_01: "npc_angelu",
     sns_chr_xiaona_sm1l7m1_03: "npc_xiaona",
     sns_npc_Alexander: "npc_yalishanda",
@@ -59,7 +63,11 @@
     sns_npc_nfm: "npc_nufuman",
     sns_npc_qinjc: "npc_qinjc",
     sns_npc_shenjiaoe: "npc_shenjiaoe",
-    sns_npc_weixidong: "npc_weixidong"
+    sns_npc_weixidong: "npc_weixidong",
+    sns_npc_a1m19_littleDoger: "npc_daoqi",
+    sns_npc_gm02m28_luojie: "npc_luojie",
+    sns_npc_sm2l11m1_luojie: "npc_luojie",
+    sns_npc_mutong_c37m3: "npc_muxing"
   };
 
   // story npcs & group titles from in-game dialogue text
@@ -117,7 +125,14 @@
     sns_chat_sm2l2m3_1: "Mr. Mo Search Party",
     sns_npc_four: "Erikssohn Talks Team",
     sns_npc_huasuo: "Aleksandr, Hartmann & Hans",
-    sns_team_qingbozhai: "Qingbo Stockade Crew"
+    sns_team_qingbozhai: "Qingbo Stockade Crew",
+    sns_npc_a1m19_littleDoger: "Lil' Dodge",
+    sns_npc_a1m23laiang: "Sergio Leon",
+    sns_npc_f1m31hsteacher01: "Tianshi Liu",
+    sns_npc_f1m31hsteacher02: "Tianshi Hong",
+    sns_npc_gm02m28_luojie: "Roger",
+    sns_npc_gm02m28_xifuka: "Sivka",
+    sns_npc_mutong_c37m3: "Mu Xing"
   };
 
   let rawTable = null;
@@ -178,6 +193,8 @@
     out = out.replace(/<image="(sns_emoji_\d+)">/gi, (_, code) => `[emoji:rwxbaker-assets/emoji/${code}.png]`);
     out = out.replace(/<image="([^"]+)">/gi, "[$1]");
     out = out.replace(/<@[^>]+>/g, "").replace(/<\/>/g, "");
+    out = out.replace(/\{player\}/gi, "Endmin");
+    out = out.replace(/\{F\}([\s\S]*?)\{M\}([\s\S]*)/g, "$1");
     out = out.replace(/\r\n/g, "\n").trim();
     return out;
   }
@@ -185,7 +202,9 @@
   function formatDialogLabel(dialogId) {
     let m;
     if ((m = /^sns_topic_chr_.*_(\d+)$/i.exec(dialogId))) {
-      return `Operator Topic #${m[1]}`;
+      const rawNum = Number(m[1]);
+      const topicNum = rawNum >= 1000 ? (rawNum % 100) : rawNum;
+      return `Operator Topic #${topicNum}`;
     }
     if ((m = /^sns_topic_map(\d+)_lv(\d+)_(\d+)$/i.exec(dialogId))) {
       const region = m[1] === "01" ? "Valley IV" : (m[1] === "02" ? "Wuling" : `Sector ${Number(m[1])}`);
@@ -335,7 +354,7 @@
           sender: "system",
           characterId: null,
           type: "mission",
-          title: cleanRichText(node.content) || `Mission Directive (${missionCode})`,
+          title: cleanRichText(node.content) || node.missionTitle || `Mission Directive (${missionCode})`,
           location: "Endfield Operations",
           text: "",
           imageSrc: null,
@@ -422,7 +441,7 @@
         displayTitle = names.length ? names.join(", ") + (participants.length > 3 ? ` +${participants.length - 3}` : "") : formatSpeakerName(d.chatId);
       }
 
-      const label = formatDialogLabel(dialogId);
+      const label = d.title || formatDialogLabel(dialogId);
       const category = isGroup ? "groups" : (hasOperator ? "operators" : "npcs");
       allSearchText += " " + displayTitle + " " + label + " " + participants.map((p) => p.name).join(" ");
 
@@ -474,7 +493,7 @@
       if (saved && Array.isArray(saved.terminalChannels)) {
         existingChannels = saved.terminalChannels;
         currentActiveId = saved.activeTerminalChannelId || null;
-        if (saved.activeUser === "endminf" || saved.activeUser === "endminm") {
+        if (saved.activeUser === "endminf" || saved.activeUser === "endminm" || saved.activeUser === "custom_user") {
           activeUser = saved.activeUser;
         }
       }

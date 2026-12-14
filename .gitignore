@@ -13,3 +13,6 @@ Thumbs.db
 # isolated local test 
 rwxbaker-testEnvironment/
 
+# local one-click update scripts
+_update-scripts/
+
