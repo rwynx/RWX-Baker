@@ -478,73 +478,234 @@ document.addEventListener("DOMContentLoaded", () => {
     return result;
   }
 
+  const expandedChannelGroups = new Set();
+  let lastAutoExpandedChannelId = null;
+
+  function getChannelGroupKey(ch) {
+    if (!ch) return "direct:unknown";
+    const isGroup = ch.mode === "group" || (Array.isArray(ch.groupParticipantIds) && ch.groupParticipantIds.length > 0);
+    if (isGroup) {
+      const label = (ch.groupName || ch.name || "group").trim().toLowerCase();
+      return "group:" + label;
+    }
+    return "direct:" + (ch.characterId || (ch.name || "operator").trim().toLowerCase());
+  }
+
+  function buildChannelPreviewHtml(ch, includeGroupSender) {
+    if (!ch.messages || ch.messages.length === 0) {
+      return ch.topicTitle ? escapeHtml(ch.topicTitle) : "No transmissions yet";
+    }
+    const lastMsg = ch.messages[ch.messages.length - 1];
+    let content = "";
+    if (lastMsg.type === "image") {
+      content = "[Image transmitted]";
+    } else if (lastMsg.type === "reaction") {
+      content = "[Reaction signal]";
+    } else if (lastMsg.type === "sticker") {
+      content = "[Sticker]";
+    } else if (lastMsg.type === "mission") {
+      content = `[Mission] ${escapeHtml(lastMsg.title || "Directive")}`;
+    } else if (lastMsg.type === "status") {
+      content = escapeHtml(lastMsg.text || "[Status]");
+    } else {
+      content = formatPreviewWithEmojis(lastMsg.text || "");
+    }
+    if (!content) {
+      return ch.topicTitle ? escapeHtml(ch.topicTitle) : "No transmissions yet";
+    }
+
+    const isGroup = ch.mode === "group" || (Array.isArray(ch.groupParticipantIds) && ch.groupParticipantIds.length > 0);
+    if (includeGroupSender && isGroup && lastMsg.sender !== "system") {
+      const activeUserObj = USERS[state.activeUser] || USERS.endminf;
+      let senderName = activeUserObj ? activeUserObj.name : "Endmin";
+      if (lastMsg.sender === "incoming") {
+        const charObj = CHARACTERS[lastMsg.characterId];
+        senderName = charObj ? charObj.name : "Operator";
+      }
+      return `<span class="terminal-session-card__sender">${escapeHtml(senderName)}:</span> ${content}`;
+    }
+    return content;
+  }
+
   function renderTerminalChannels() {
     if (!sessionCardsContainer) return;
     syncStateToActiveChannel();
     sessionCardsContainer.innerHTML = "";
 
+    // group channels by contact (direct characterId or group name) preserving order
+    const groups = [];
+    const groupByKey = new Map();
     terminalChannels.forEach((ch) => {
-      const isSelected = ch.id === activeTerminalChannelId;
-      const card = document.createElement("article");
-      card.className = `terminal-session-card ${isSelected ? "terminal-session-card--selected" : ""}`;
-      card.dataset.channelId = ch.id;
+      const key = getChannelGroupKey(ch);
+      let grp = groupByKey.get(key);
+      if (!grp) {
+        grp = { key, channels: [] };
+        groupByKey.set(key, grp);
+        groups.push(grp);
+      }
+      grp.channels.push(ch);
+    });
 
-      let previewHtml = "No transmissions yet";
-      if (ch.messages && ch.messages.length > 0) {
-        const lastMsg = ch.messages[ch.messages.length - 1];
-        let content = "";
-        if (lastMsg.type === "image") {
-          content = "[Image transmitted]";
-        } else if (lastMsg.type === "reaction") {
-          content = "[Reaction signal]";
-        } else if (lastMsg.type === "sticker") {
-          content = "[Sticker]";
-        } else {
-          content = formatPreviewWithEmojis(lastMsg.text || "");
-        }
-
-        const isGroup = ch.mode === "group" || (Array.isArray(ch.groupParticipantIds) && ch.groupParticipantIds.length > 0);
-        if (isGroup) {
-          const activeUserObj = USERS[state.activeUser] || USERS.endminf;
-          let senderName = activeUserObj ? activeUserObj.name : "Endmin";
-          if (lastMsg.sender === "incoming") {
-            const charObj = CHARACTERS[lastMsg.characterId];
-            senderName = charObj ? charObj.name : "Operator";
-          }
-          previewHtml = `<span class="terminal-session-card__sender">${escapeHtml(senderName)}:</span> ${content}`;
-        } else {
-          previewHtml = content;
+    // auto-expand active multi-chat group when active channel changes
+    if (activeTerminalChannelId && activeTerminalChannelId !== lastAutoExpandedChannelId) {
+      const activeCh = terminalChannels.find((c) => c.id === activeTerminalChannelId);
+      if (activeCh) {
+        const activeKey = getChannelGroupKey(activeCh);
+        const activeGrp = groupByKey.get(activeKey);
+        if (activeGrp && activeGrp.channels.length > 1) {
+          expandedChannelGroups.add(activeKey);
         }
       }
+      lastAutoExpandedChannelId = activeTerminalChannelId;
+    }
 
-      card.innerHTML = `
+    const subChatIconSvg = `<svg viewBox="0 0 18 18" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2.5 3.2A1.2 1.2 0 0 1 3.7 2h10.6a1.2 1.2 0 0 1 1.2 1.2v8.1a1.2 1.2 0 0 1-1.2 1.2H6.4l-2.9 2.7a.5.5 0 0 1-.85-.36V12.5H3.7a1.2 1.2 0 0 1-1.2-1.2V3.2zm4.2 2.4c-.9 0-1.5.65-1.5 1.55 0 .82.55 1.38 1.22 1.45-.08.45-.36.82-.78 1.05l.45.78c.95-.48 1.56-1.35 1.56-2.55V6.6c0-.62-.4-1-.95-1zm4.2 0c-.9 0-1.5.65-1.5 1.55 0 .82.55 1.38 1.22 1.45-.08.45-.36.82-.78 1.05l.45.78c.95-.48 1.56-1.35 1.56-2.55V6.6c0-.62-.4-1-.95-1z"></path></svg>`;
+    const foldChevronSvg = `<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 6.2 8 10.2 12 6.2"></polyline></svg>`;
+
+    groups.forEach((grp) => {
+      // single channel: render standard flat card
+      if (grp.channels.length === 1) {
+        const ch = grp.channels[0];
+        const isSelected = ch.id === activeTerminalChannelId;
+        const card = document.createElement("article");
+        card.className = `terminal-session-card ${isSelected ? "terminal-session-card--selected" : ""}`;
+        card.dataset.channelId = ch.id;
+
+        const previewHtml = buildChannelPreviewHtml(ch, true);
+        const safeName = escapeHtml(ch.name || "Operator");
+
+        card.innerHTML = `
+          <img class="terminal-session-card__frame" src="rwxbaker-assets/deco/session-card-frame.webp" alt="" aria-hidden="true">
+          <img class="terminal-session-card__faint" src="rwxbaker-assets/deco/session-card-faint.webp" alt="" aria-hidden="true">
+          <div class="terminal-session-card__avatar">
+            <img class="terminal-session-card__avatar-image" src="${ch.avatar || 'rwxbaker-assets/avatars/operator/icon_round_chr_0004_pelica.png'}" alt="${safeName}">
+          </div>
+          <div class="terminal-session-card__content">
+            <h3 class="terminal-session-card__title">${safeName}</h3>
+            <p class="terminal-session-card__preview">${previewHtml}</p>
+            <img class="terminal-session-card__underline" src="rwxbaker-assets/deco/session-card-underline.webp" alt="" aria-hidden="true">
+          </div>
+          <img class="terminal-session-card__detail" src="rwxbaker-assets/deco/session-card-detail.webp" alt="" aria-hidden="true">
+          <button type="button" class="terminal-card-delete-btn" data-channel-id="${ch.id}" title="Delete conversation channel">✕</button>
+        `;
+
+        card.addEventListener("click", () => {
+          selectTerminalChannel(ch.id);
+        });
+
+        const deleteBtn = card.querySelector(".terminal-card-delete-btn");
+        if (deleteBtn) {
+          deleteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteTerminalChannel(ch.id);
+          });
+        }
+
+        sessionCardsContainer.appendChild(card);
+        return;
+      }
+
+      // multi-channel contact: parent card + collapsible indented sub-dialog list
+      const primary = grp.channels.find((c) => c.id === activeTerminalChannelId) || grp.channels[0];
+      const hasActive = grp.channels.some((c) => c.id === activeTerminalChannelId);
+      const isExpanded = expandedChannelGroups.has(grp.key);
+      const safeName = escapeHtml(primary.name || "Operator");
+      const previewHtml = buildChannelPreviewHtml(primary, true);
+
+      const groupWrap = document.createElement("div");
+      groupWrap.className = `terminal-contact-group ${isExpanded ? "is-expanded" : "is-collapsed"} ${hasActive ? "has-active" : ""}`;
+      groupWrap.dataset.groupKey = grp.key;
+
+      const parentCard = document.createElement("article");
+      const parentClasses = ["terminal-session-card", "terminal-session-card--group-parent"];
+      if (hasActive && !isExpanded) {
+        parentClasses.push("terminal-session-card--selected");
+      } else if (hasActive && isExpanded) {
+        parentClasses.push("terminal-session-card--has-active");
+      }
+      parentCard.className = parentClasses.join(" ");
+
+      parentCard.innerHTML = `
         <img class="terminal-session-card__frame" src="rwxbaker-assets/deco/session-card-frame.webp" alt="" aria-hidden="true">
         <img class="terminal-session-card__faint" src="rwxbaker-assets/deco/session-card-faint.webp" alt="" aria-hidden="true">
         <div class="terminal-session-card__avatar">
-          <img class="terminal-session-card__avatar-image" src="${ch.avatar || 'rwxbaker-assets/avatars/operator/icon_round_chr_0004_pelica.png'}" alt="${ch.name}">
+          <img class="terminal-session-card__avatar-image" src="${primary.avatar || 'rwxbaker-assets/avatars/operator/icon_round_chr_0004_pelica.png'}" alt="${safeName}">
         </div>
         <div class="terminal-session-card__content">
-          <h3 class="terminal-session-card__title">${ch.name}</h3>
+          <h3 class="terminal-session-card__title">${safeName}</h3>
           <p class="terminal-session-card__preview">${previewHtml}</p>
           <img class="terminal-session-card__underline" src="rwxbaker-assets/deco/session-card-underline.webp" alt="" aria-hidden="true">
         </div>
         <img class="terminal-session-card__detail" src="rwxbaker-assets/deco/session-card-detail.webp" alt="" aria-hidden="true">
-        <button type="button" class="terminal-card-delete-btn" data-channel-id="${ch.id}" title="Delete conversation channel">✕</button>
+        <button type="button" class="terminal-contact-fold-btn" aria-expanded="${isExpanded ? "true" : "false"}" title="${isExpanded ? "Collapse threads" : "Expand threads"} (${grp.channels.length})">
+          <span class="terminal-contact-thread-count">${grp.channels.length}</span>
+          <span class="terminal-fold-chevron">${foldChevronSvg}</span>
+        </button>
       `;
 
-      card.addEventListener("click", () => {
-        selectTerminalChannel(ch.id);
-      });
+      const toggleGroup = () => {
+        if (expandedChannelGroups.has(grp.key)) {
+          expandedChannelGroups.delete(grp.key);
+          renderTerminalChannels();
+        } else {
+          expandedChannelGroups.add(grp.key);
+          if (!hasActive) {
+            selectTerminalChannel(grp.channels[0].id);
+          } else {
+            renderTerminalChannels();
+          }
+        }
+      };
 
-      const deleteBtn = card.querySelector(".terminal-card-delete-btn");
-      if (deleteBtn) {
-        deleteBtn.addEventListener("click", (e) => {
+      parentCard.addEventListener("click", toggleGroup);
+      const foldBtn = parentCard.querySelector(".terminal-contact-fold-btn");
+      if (foldBtn) {
+        foldBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          deleteTerminalChannel(ch.id);
+          toggleGroup();
         });
       }
 
-      sessionCardsContainer.appendChild(card);
+      groupWrap.appendChild(parentCard);
+
+      if (isExpanded) {
+        const subList = document.createElement("div");
+        subList.className = "terminal-subdialogs";
+        subList.setAttribute("role", "list");
+
+        grp.channels.forEach((subCh, idx) => {
+          const isSubSelected = subCh.id === activeTerminalChannelId;
+          const subCell = document.createElement("div");
+          subCell.className = `terminal-subdialog-cell ${isSubSelected ? "terminal-subdialog-cell--selected" : ""}`;
+          subCell.dataset.channelId = subCh.id;
+          subCell.setAttribute("role", "listitem");
+
+          const subPreview = buildChannelPreviewHtml(subCh, false);
+          subCell.innerHTML = `
+            <span class="terminal-subdialog-cell__icon" aria-hidden="true">${subChatIconSvg}</span>
+            <span class="terminal-subdialog-cell__text">${subPreview}</span>
+            <button type="button" class="terminal-subdialog-delete-btn" data-channel-id="${subCh.id}" title="Delete this thread (#${idx + 1})" aria-label="Delete thread">✕</button>
+          `;
+
+          subCell.addEventListener("click", () => {
+            selectTerminalChannel(subCh.id);
+          });
+
+          const subDel = subCell.querySelector(".terminal-subdialog-delete-btn");
+          if (subDel) {
+            subDel.addEventListener("click", (e) => {
+              e.stopPropagation();
+              deleteTerminalChannel(subCh.id);
+            });
+          }
+
+          subList.appendChild(subCell);
+        });
+
+        groupWrap.appendChild(subList);
+      }
+
+      sessionCardsContainer.appendChild(groupWrap);
     });
   }
 

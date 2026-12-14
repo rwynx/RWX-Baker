@@ -500,6 +500,18 @@ Controls the optical centering of all avatars (built-in operators, NPCs, Endmin,
 | `--avatar-frame-shift-y` | `2.2px` | Vertical nudge for avatars inside `.avatar-frame`, `.char-avatar-frame` (`0.6×`), and the cropper's live chat preview. |
 | `--avatar-frame-scale` | `1` | Scale multiplier for avatars inside the chat avatar ring. |
 
+#### [RX 12] Collapsible Multi-Thread Sub-Dialogs
+
+Controls the indented sub-dialog list (`.terminal-subdialogs` / `.terminal-subdialog-cell`) shown when a contact or group has 2+ conversations in the Terminal `CHANNELS` sidebar:
+
+| Variable | Default Value | Description |
+| :--- | :--- | :--- |
+| `--subdialog-indent` | `22px` | Left indentation of sub-thread rows beneath the parent contact card. |
+| `--subdialog-height` | `46px` | Height of each sub-dialog row. |
+| `--subdialog-font-size` | `0.8rem` | Preview font size inside sub-dialog rows. |
+| `--subdialog-selected-bg` | `#fff100` | Background color for the active sub-dialog row (`.terminal-subdialog-cell--selected`). |
+| `--subdialog-selected-text` | `#1c1c1c` | Text and quote-bubble icon color for the active sub-dialog row. |
+
 ### 2. Multi-Channel Sessions & Group Sender Formatting
 
 - **Channel Types:** Supports direct 1-on-1 operator transmissions and multi-operator group channels with custom group names and squad avatars (`rwxbaker-assets/deco/group-channel.webp`).

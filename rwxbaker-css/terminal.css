@@ -155,6 +155,16 @@
   --avatar-frame-shift-x: 1.2px;
   --avatar-frame-shift-y: 2.2px;
   --avatar-frame-scale: 1;
+
+  /* ========================================================================
+     [RX 12. COLLAPSIBLE MULTI-THREAD SUB-DIALOGS]
+     Indented sub-thread cells under contacts with 2+ conversations
+     ======================================================================== */
+  --subdialog-indent: 22px;                   /* Left indentation of sub-thread list under parent contact */
+  --subdialog-height: 46px;                   /* Height of each sub-dialog row */
+  --subdialog-font-size: 0.8rem;              /* Preview text size in sub-dialog rows */
+  --subdialog-selected-bg: #fff100;           /* Active sub-dialog background color */
+  --subdialog-selected-text: #1c1c1c;         /* Active sub-dialog text & icon color */
 }
 
 /* terminal launcher */
@@ -6229,4 +6239,231 @@ body.is-resizing-image {
     width: 100%;
     box-sizing: border-box;
   }
+}
+
+/* collapsible multi-thread sub-dialogs */
+.terminal-contact-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.terminal-session-card--has-active {
+  border-color: rgba(255, 241, 0, 0.35) !important;
+}
+
+.terminal-contact-fold-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #b7b7b7;
+  font-family: 'Bender', var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.terminal-contact-fold-btn:hover {
+  color: #ffffff;
+}
+
+.terminal-contact-thread-count {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(18, 19, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4d7df;
+  letter-spacing: 0.3px;
+}
+
+.terminal-fold-chevron {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 183, 183, 0.55);
+  background: rgba(20, 21, 25, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.terminal-contact-fold-btn:hover .terminal-fold-chevron {
+  border-color: rgba(255, 241, 0, 0.85);
+  background: rgba(34, 36, 42, 0.88);
+}
+
+.terminal-contact-group.is-expanded .terminal-fold-chevron {
+  transform: rotate(180deg);
+}
+
+.terminal-subdialogs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: var(--subdialog-indent, 22px);
+  padding-right: 1px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.terminal-subdialog-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: var(--subdialog-height, 46px);
+  padding: 0 30px 0 9px;
+  background:
+    linear-gradient(120deg, transparent 74%, rgba(255, 255, 255, 0.035) 74%, rgba(255, 255, 255, 0.035) 86%, transparent 86%),
+    rgba(42, 42, 42, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  color: #d3d3d3;
+  cursor: pointer;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.terminal-subdialog-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.terminal-subdialog-cell:hover {
+  background:
+    linear-gradient(120deg, transparent 74%, rgba(255, 255, 255, 0.05) 74%, rgba(255, 255, 255, 0.05) 86%, transparent 86%),
+    rgba(54, 56, 62, 0.92);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #f4f5f7;
+}
+
+.terminal-subdialog-cell__icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(152, 152, 152, 0.12);
+  border-radius: 2px;
+  color: #e3e3e3;
+}
+
+.terminal-subdialog-cell__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--subdialog-font-size, 0.8rem);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-subdialog-cell__text .inline-preview-emoji {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+}
+
+.terminal-subdialog-cell--selected {
+  background:
+    linear-gradient(120deg, transparent 78%, rgba(0, 0, 0, 0.06) 78%, rgba(0, 0, 0, 0.06) 89%, transparent 89%),
+    var(--subdialog-selected-bg, #fff100) !important;
+  border-color: var(--subdialog-selected-bg, #fff100) !important;
+  color: var(--subdialog-selected-text, #1c1c1c) !important;
+}
+
+.terminal-subdialog-cell--selected::before {
+  background: #1c1c1c;
+}
+
+.terminal-subdialog-cell--selected .terminal-subdialog-cell__icon {
+  background: rgba(28, 28, 28, 0.1);
+  color: var(--subdialog-selected-text, #1c1c1c);
+}
+
+.terminal-subdialog-cell--selected .terminal-subdialog-cell__text {
+  font-weight: 700;
+  color: var(--subdialog-selected-text, #1c1c1c);
+}
+
+.terminal-subdialog-delete-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  background: rgba(16, 17, 22, 0.85);
+  color: #b7bcc8;
+  font-size: 0.68rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.terminal-subdialog-cell:hover .terminal-subdialog-delete-btn,
+.terminal-subdialog-delete-btn:focus-visible {
+  opacity: 1;
+}
+
+.terminal-subdialog-delete-btn:hover {
+  background: rgba(235, 68, 68, 0.9);
+  border-color: rgba(255, 110, 110, 0.9);
+  color: #ffffff;
+}
+
+.is-exporting .terminal-subdialog-delete-btn,
+.is-exporting-terminal .terminal-subdialog-delete-btn {
+  display: none !important;
+}
+
+/* soft top/bottom scroll fade on chat viewport */
+.terminal-standalone-page #chat-viewport {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 calc(100% - 16px), transparent 100%);
+}
+
+.is-exporting #chat-viewport,
+.is-exporting-terminal #chat-viewport {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* subtle in-game quote watermark & diagonal sweep in choices tray */
+.terminal-standalone-page #chat-choices-container {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Cpath fill='rgba(255,255,255,0.055)' d='M10 14a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6H34L14 80a2.5 2.5 0 0 1-4-2V64h6a6 6 0 0 1-6-6V14zm22 14c-4.8 0-8 3.4-8 8.2 0 4.3 2.9 7.3 6.5 7.7-.4 2.4-1.9 4.4-4.2 5.6l2.4 4.1c5.1-2.5 8.3-7.2 8.3-13.5v-6.8c0-3.3-2.1-5.3-5-5.3zm22 0c-4.8 0-8 3.4-8 8.2 0 4.3 2.9 7.3 6.5 7.7-.4 2.4-1.9 4.4-4.2 5.6l2.4 4.1c5.1-2.5 8.3-7.2 8.3-13.5v-6.8c0-3.3-2.1-5.3-5-5.3z'/%3E%3C/svg%3E"),
+    linear-gradient(125deg, transparent 62%, rgba(255, 255, 255, 0.024) 62%, rgba(255, 255, 255, 0.024) 76%, transparent 76%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 22px bottom 18px, center;
+  background-size: 68px 68px, 100% 100%;
 }

@@ -3,7 +3,7 @@
 > **An in-browser recreation of the "Baker" messaging app and a message generator for *Arknights: Endfield*.**
 
 [![Live Tool](https://img.shields.io/badge/Live_App-baker.rwyn.app-ffd200.svg?style=flat&logoColor=black)](https://baker.rwyn.app/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![Zero Trackers](https://img.shields.io/badge/Trackers-Zero-brightgreen.svg)](privacy.html)
 [![Client-Side Only](https://img.shields.io/badge/Processing-100%25%20Client--Side-orange.svg)](privacy.html)
 [![Fan Project](https://img.shields.io/badge/Project-Non--Commercial%20Fan%20Work-lightgrey.svg)](notice.html)
@@ -81,7 +81,7 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
 - **Dual Viewports & Terminal Mode:**
   - **Tablet & Phone Viewports:** Switch seamlessly between standard **Tablet** (default in-game aspect ratio) and compact **Phone** mode.
   - **Full Terminal Mode (Default Homepage):** Full-screen *re-imagination* of the in-game Baker screen/terminal interface:
-    - **Channels Sidebar (460px):** Multi-channel session list supporting both direct 1-on-1 links and multi-operator group chats.
+    - **Channels Sidebar (460px):** Multi-channel session list supporting both direct 1-on-1 links and multi-operator group chats, with **collapsible multi-thread sub-dialogs** (matching in-game Baker) when the same contact or group has multiple conversations.
     - **Independent Save / Load JSON Backups:** Export and import multi-channel terminal setups with drag-and-drop JSON file support, complete with cross-mode safeguards (prevents accidental imports between Tablet and Terminal JSON formats).
     - **Full Terminal, One Page & Multi-Page PNG Export:** Dedicated **Full Terminal** (complete Channels list + active dialogue), **One Page** (current chat viewport only), and **Multi-Page** capture options at crisp 2x resolution with zero capture darkening.<br>
     - **Import From Game (380+ Real In-Game Dialogues):** Don't feel like typing out a whole real Baker chat from scratch just to remix a meme? Click **`IMPORT FROM GAME`** to browse **386 real in-game operator, group, and NPC dialogues**:
@@ -151,7 +151,8 @@ RWX Baker has **zero build dependencies**, it runs directly out of the box using
 ├── CUSTOMIZATION.md                     # CSS variables, offsets & styling guide
 ├── privacy.html                         
 ├── notice.html                          
-├── LICENSE                              
+├── LICENSE                              # GNU AGPL-3.0 source code license
+├── NOTICE                               # attribution & Hypergryph IP addendum
 ├── showcase                             # example screenshots
 ├── rwxbaker-css/
 │   ├── style.css                        # complete studio & preview styling
@@ -221,6 +222,6 @@ First and foremost, GLORY TO HYPERGRYPH!
 - No ads, no trackers, no logins, no analytics, no donations, nothing.<br>**RWX Baker is fully FREE and will always be this way.**
 - *Arknights: Endfield*, the "Baker" communication system (instant messaging app), character names, designs, lore, and related trademarks are the sole and exclusive intellectual property of **HYPERGRYPH Co., Ltd.** and **GRYPHLINE Pte. Ltd.**
 - This project is **not** affiliated with, endorsed by, or sponsored by HYPERGRYPH or GRYPHLINE.
-- Source code is licensed under the [MIT License](LICENSE). Third-party game intellectual property remains with their respective copyright holders.
+- Original source code is licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** (see [NOTICE](NOTICE) for scope & attribution terms). Forks and hosted/modified versions must keep original attribution (**Rwyn** ([rwyn.app](https://rwyn.app)) / this repository) and release their modified source code under AGPL-3.0 as well. Third-party game intellectual property remains exclusively with **HYPERGRYPH Co., Ltd.** and **GRYPHLINE Pte. Ltd.**
 
-For details, see [NOTICE](notice.html) and [PRIVACY](privacy.html).
+For details, see [NOTICE](NOTICE) ([live Notice & Disclaimer](https://baker.rwyn.app/notice.html)) and [Privacy Policy](https://baker.rwyn.app/privacy.html).
