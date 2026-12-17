@@ -1,6 +1,7 @@
-# RWX Baker • Arknights: Endfield Message Generator/Custom Baker Maker
+# RWX-Baker
 
-> **An in-browser recreation of the "Baker" messaging app and a message generator for *Arknights: Endfield*.**
+> **Launch the live web app:** [RWX Baker — baker.rwyn.app](https://baker.rwyn.app/)<br>
+> Source repository for the browser-based *Arknights: Endfield* "Baker" messaging app recreation.
 
 [![Live Tool](https://img.shields.io/badge/Live_App-baker.rwyn.app-ffd200.svg?style=flat&logoColor=black)](https://baker.rwyn.app/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
@@ -10,7 +11,7 @@
 
 First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WHO MAKE THIS UNIVERSE THRIVE.
 
-**RWX Baker** is a lightweight and pixel-faithful *(god it was painful)* web tool that lets you craft mock conversations, roleplay dialogues, and story scenarios using the in-game **Baker** SNS app styling from **Arknights: Endfield**. In short, an authentic **Arknights: Endfield Message Generator** & **Endfield Custom Baker Maker**.
+**RWX Baker** is a lightweight and pixel-faithful *(god it was painful)* client-side web app that lets you craft mock conversations, roleplay dialogues, and story scenarios using the in-game **Baker** SNS app styling from **Arknights: Endfield**.
 
 *RWX (ar-vi-ex) comes from RWyn (ar-win) eXperiments, like any other tool, app or bot of mine.*
 
@@ -35,14 +36,14 @@ First and foremost, GLORY TO HYPERGRYPH!<br>GLORY TO THE COMMUNITY OF PLAYERS WH
 
 - **Faithful Design:** *Meticulously* replicated UI styling, speech bubbles (9-slice scalable), custom fonts (*HarmonyOS Sans* & *Bender*), and very similar visual accents.<br>*I'm not touching CSS for a long time. I'm losing my mind...*
 - **Complete Character List:**
-  - 35 Playable Operators (Perlica, Chen Qianyu, Wulfgard, Ember, Laevatain, Yvonne, Kay, Mimino, etc. — kept up-to-date as new characters drop)<br>
-  - 30 Game NPCs (Eliza, Dannier, Alexander, Fiona, etc.)<br><br>
+  - All playable Operators (Perlica, Chen Qianyu, Wulfgard, Ember, Laevatain, Yvonne, Kay, Mimino, etc. — kept up-to-date as new characters drop)<br>
+  - All NPCs (Eliza, Dannier, Alexander, Fiona, etc.)<br><br>
   <img src="showcase/character-list.gif" width="40%" alt="character-list"><br>
   - Endmin (Female & Male) identity toggles, plus a **Custom User** profile option.<br><br>
   <img src="showcase/user-identity.png" width="40%" alt="user-identity"><br><br>
-- **Custom Characters & Built-In Circular Avatar Cropper:**
+- **Custom Characters & Built-In Avatar Cropper:**
   - Create unlimited custom characters (OCs, crossovers, NPCs) right from **`+ NEW`** (Terminal Mode) or **`+ CUSTOM CHARACTER`** (Classic Studio), or customize the **User** side (`F | M | Custom`).
-  - Built-in client-side circular avatar cropper with drag-to-pan, mouse-wheel/slider zoom (`1.0x–3.5x`), drag & drop / clipboard paste (`Ctrl+V`), soft-edge framing, and live in-chat ring preview.
+  - Built-in client-side avatar cropper with drag-to-pan, mouse-wheel/slider zoom (`1.0x–3.5x`), drag & drop / clipboard paste (`Ctrl+V`), soft-edge framing, and live in-chat ring preview.
   - Custom characters and custom user profiles are stored locally in your browser (`localStorage`) and automatically bundled inside exported `.json` scenario backups.
 - **Stickers & Emojis:**
   - Full collection of **168 game stickers** with searchable/grid picker (excluding skland stickers).
